@@ -7,9 +7,9 @@
 
   // Gross federal debt under the plan, $T (10-Year Plan tables + milestones).
   const planAnchors = {
-    2026: 39.0, 2027: 45.8, 2028: 51.7, 2029: 57.3, 2030: 62.6,
-    2031: 62.3, 2032: 62.1, 2033: 61.7, 2034: 61.4, 2035: 60.9, 2036: 60.5,
-    2046: 52.8, 2056: 37.7, 2066: 11.4, 2069: 0.5, 2070: 0.0,
+    2026: 39.0, 2027: 47.4, 2028: 54.9, 2029: 62.2, 2030: 69.2,
+    2031: 69.0, 2032: 68.8, 2033: 68.5, 2034: 68.2, 2035: 67.9, 2036: 67.5,
+    2046: 60.5, 2056: 46.3, 2066: 20.8, 2069: 10.2, 2070: 6.3, 2071: 2.2, 2072: 0.0,
   };
   const planYears = Object.keys(planAnchors).map(Number).sort((a, b) => a - b);
   function planAt(y) {
@@ -39,7 +39,7 @@
     const gdp = 29.7 * Math.pow(1.037, y - 2026);
     return cboPct(y) * gdp + intragov(y);
   }
-  // 2057–2069 extrapolated at the 2046–2056 trend.
+  // 2057–2072 extrapolated at the 2046–2056 trend.
   function statusQuoSeries(from, to) {
     const trend = Math.pow(statusQuoAt(2056) / statusQuoAt(2046), 1 / 10);
     const out = [];
@@ -49,7 +49,7 @@
 
   // Same revenue/spending schedule at a 4.4% rate (Why 1%, footnote 8 model).
   function at44(from, to) {
-    const phase1Net = [-6.385, -5.425, -5.105, -4.735, +0.87]; // operating surplus + asset sales - buyout
+    const phase1Net = [-8.0175, -7.0575, -6.7375, -6.3675, +0.87]; // operating surplus + asset sales - buyout ($33.53T / 4)
     const phase2Surplus = [0.91, 0.95, 0.99, 1.03, 1.08];
     const r = 0.044;
     const debts = [39.0];
@@ -57,7 +57,7 @@
     for (let i = 0; i < 5; i++) { d = d - (phase1Net[i] - r * d); debts.push(d); }
     for (let i = 0; i < 5; i++) { d = d - (phase2Surplus[i] - r * d); debts.push(d); }
     let surplus = phase2Surplus[4];
-    for (let i = 0; i < 34; i++) { surplus *= 1.035; d = d - (surplus - r * d); if (d < 0) d = 0; debts.push(d); }
+    for (let i = 0; i < 36; i++) { surplus *= 1.035; d = d - (surplus - r * d); if (d < 0) d = 0; debts.push(d); }
     return debts.slice(from - 2026, to - 2026 + 1);
   }
 
@@ -69,16 +69,16 @@
     revenue: [1.84, 1.90, 1.97, 2.04, 2.11],
     assets: [0.525, 0.525, 0.525, 0.525, 0], // $2.1T over 4 years (Privatization page)
     operations: [-2.00, -1.10, -0.85, -0.55, -1.23], // defense + all other + Medicaid
-    interest: [-0.39, -0.46, -0.52, -0.57, -0.63],
-    buyout: [-6.75, -6.75, -6.75, -6.75, 0],
-    debt: [45.8, 51.7, 57.3, 62.6, 62.3],
+    interest: [-0.39, -0.47, -0.55, -0.62, -0.69],
+    buyout: [-8.38, -8.38, -8.38, -8.38, 0], // $33.53T ledger estimate (data/ledger), over 4 years
+    debt: [47.4, 54.9, 62.2, 69.2, 69.0],
   };
   const phase2 = {
     years: ['Year 6', 'Year 7', 'Year 8', 'Year 9', 'Year 10'],
     surplus: [0.91, 0.95, 0.99, 1.03, 1.08],
-    interest: [-0.62, -0.62, -0.62, -0.61, -0.61],
-    paydown: [0.29, 0.33, 0.37, 0.42, 0.47],
-    debt: [62.1, 61.7, 61.4, 60.9, 60.5],
+    interest: [-0.69, -0.69, -0.69, -0.68, -0.68],
+    paydown: [0.22, 0.26, 0.30, 0.35, 0.40],
+    debt: [68.8, 68.5, 68.2, 67.9, 67.5],
   };
 
   window.PlanData = { planAt, statusQuoSeries, at44, years, phase1, phase2 };
