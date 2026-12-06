@@ -9,12 +9,16 @@
     table: { firstHeader: 'Category' },
   });
   SiteChart.render(document.getElementById('allocationDonut'), {
-    type: 'hbar', format: 'b', rightPad: 64,
-    categories: ['Defense & Related (4%)', 'Social Program Payback (3%)', 'National Debt Repayment (2%)', 'All Other / Non-Defense (1%)'],
-    axisFormat: (v) => '$' + v.toLocaleString('en-US') + 'B',
-    aria: 'Bar chart of the proposed allocation of about $1,800 billion: defense $720 billion, social program payback $540 billion, national debt repayment $360 billion, all other $180 billion.',
-    series: [{ name: 'Annual allocation', data: [720, 540, 360, 180], slot: 1, labels: true }],
-    table: { firstHeader: 'Allocation' },
+    type: 'bar', format: 't2', categories: ['Year 1', 'Year 5', 'Year 10'],
+    yName: '$ trillions', axisFormat: (v) => (v < 0 ? '−' : '') + '$' + Math.abs(v) + 'T',
+    aria: 'Bar chart from the 10-Year Plan schedule. Year 1: defense $0.70 trillion, all other government $0.70 trillion, Medicaid $0.60 trillion, operating surplus minus $0.16 trillion. Year 5: defense $1.03 trillion, all other $0.20 trillion, surplus $0.87 trillion. Year 10: defense $1.23 trillion, all other $0.20 trillion, surplus $1.08 trillion.',
+    series: [
+      { name: 'Defense', data: [0.70, 1.03, 1.23], slot: 1 },
+      { name: 'All other government', data: [0.70, 0.20, 0.20], slot: 2 },
+      { name: 'Medicaid', data: [0.60, null, null], slot: 4 },
+      { name: 'Operating surplus', data: [-0.16, 0.87, 1.08], slot: 3 },
+    ],
+    table: { firstHeader: '' },
   });
 
   // Debt payoff timeline: constant annual repayment against $39T at 1%.
