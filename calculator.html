@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- @head -->
+<meta charset="UTF-8"><script>/* Theme before first paint: saved choice, else dark. */(function(){try{var s=localStorage.getItem('crossett-theme');var d=s?s==='dark':true;if(d)document.documentElement.setAttribute('data-theme','dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c1117">
+<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-serif-4-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+<!-- /@head -->
+<title>Tax Calculator — Your 10% National Sales Tax vs. Federal Income Tax</title>
+<meta name="description" content="Enter your monthly budget and the federal income tax you pay now to estimate what you would pay under a 10% National Sales Tax with groceries exempt.">
+<meta name="author" content="Chris Crossett">
+<meta property="og:title" content="What would you pay under a 10% National Sales Tax?">
+<meta property="og:description" content="Enter your monthly budget and federal income tax. See your estimate in seconds, with groceries exempt.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chris.crossett.net/calculator.html">
+<meta property="og:image" content="https://chris.crossett.net/og-image-national-sales-tax.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://chris.crossett.net/calculator.html">
+</head>
+<body>
+<!-- @header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="index.html" class="brand">Chris <span>Crossett</span></a>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li class="has-menu"><button type="button" aria-expanded="false" aria-haspopup="true">The Plan</button>
+          <ul class="menu">
+            <li><a href="federal-reform.html">Overview<small>The three steps in one page</small></a></li>
+            <li><a href="plan.html">The 10-Year Plan<small>Year-by-year buyout and paydown</small></a></li>
+            <li><a href="federal-taxes.html">Federal Tax Reform<small>Six taxes replaced by one</small></a></li>
+            <li><a href="national-sales-tax.html">National Sales Tax<small>10% on consumption, groceries exempt</small></a></li>
+            <li><a href="federal-spending.html">Federal Spending<small>Budget allocation and debt payoff</small></a></li>
+            <li><a href="privatization.html">Privatization<small>What is actually for sale</small></a></li>
+            <li><a href="non-financial-changes.html">Non-Financial Reforms<small>Term limits, consolidation</small></a></li>
+            <li><a href="why-1-percent.html">Why 1% Interest Is Achievable<small>The case and the objections</small></a></li>
+          </ul>
+        </li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="sources.html">Sources</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="calculator.html" class="nav-cta">Tax Calculator</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <button type="button" class="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
+      <svg class="icon-to-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" stroke-linejoin="round"/></svg>
+      <svg class="icon-to-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<!-- /@header -->
+<main id="main">
+<header class="page-head">
+  <div class="wrap narrow">
+    <p class="eyebrow">Household Estimate</p>
+    <h1>What would you pay under a 10% sales tax?</h1>
+    <p class="lede">Enter your monthly budget and the federal income tax you pay now. The calculator estimates your 10% National Sales Tax, with groceries exempt, and compares the two.</p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap">
+    <div class="calc">
+      <form class="calc-form" data-calc data-output="calc-out" novalidate>
+        <h2 style="margin-top:0;font-size:1.3rem;">Your month</h2>
+        <div class="field">
+          <label for="spend">Monthly budget: everything you spend</label>
+          <div class="money"><input id="spend" name="spend" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+          <span class="hint">Rent or mortgage, groceries, utilities, car, insurance, shopping, dining out. Leave out savings and taxes.</span>
+        </div>
+        <div class="field">
+          <label for="groceries">Of that, groceries</label>
+          <div class="money"><input id="groceries" name="groceries" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+          <span class="hint">Food and drinks you buy to eat at home. Groceries are exempt under the plan.</span>
+        </div>
+        <div class="field">
+          <label for="income">Federal income tax per month</label>
+          <div class="money"><input id="income" name="income" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+          <span class="hint">On a pay stub this is "Federal income tax" or "FIT" withheld, per month. Or take the total tax on your last Form 1040 and divide by 12.</span>
+        </div>
+        <div class="field">
+          <label for="payroll">Social Security &amp; Medicare tax per month <span style="font-weight:400;color:var(--ink-3)">(optional)</span></label>
+          <div class="money"><input id="payroll" name="payroll" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+          <span class="hint">"OASDI" or "Social Security" plus "Medicare" on a pay stub. The plan eliminates these too.</span>
+        </div>
+      </form>
+      <div class="calc-result" aria-live="polite">
+        <h2 style="margin-top:0;font-size:1.3rem;">Your estimate</h2>
+        <div id="calc-out"></div>
+      </div>
+    </div>
+
+    <div class="article-content" style="margin-top:3rem;">
+      <h2>How the estimate works</h2>
+      <ul>
+        <li><strong>10% on what you buy, groceries exempt.</strong> The plan replaces every federal tax with a single 10% National Sales Tax on consumer purchases, with groceries exempt (<a href="national-sales-tax.html">National Sales Tax</a>).</li>
+        <li><strong>Everything except groceries is counted.</strong> The plan's revenue estimate taxes all consumer spending except groceries (about $18 trillion a year), so the calculator applies 10% to your whole budget minus groceries.</li>
+        <li><strong>What goes away.</strong> Federal income tax and Social Security &amp; Medicare payroll taxes are eliminated, so they no longer come out of your paycheck (<a href="federal-taxes.html">Federal Tax Reform</a>).</li>
+      </ul>
+      <h3>What it does not include</h3>
+      <ul>
+        <li>State and local taxes, which the plan does not change.</li>
+        <li>The employer's half of Social Security &amp; Medicare.</li>
+        <li>Any change in prices, or in what you spend once your paycheck no longer has federal tax withheld.</li>
+      </ul>
+      <p>This is an estimate from your own numbers, not tax advice. Nothing you type is sent anywhere: the calculation runs in your browser.</p>
+      <div class="post-nav">
+        <a href="national-sales-tax.html"><div class="post-nav-label">Learn more</div><div class="post-nav-title">The National Sales Tax</div></a>
+        <a href="faq.html"><div class="post-nav-label">Questions</div><div class="post-nav-title">FAQ</div></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<!-- @footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="index.html" class="brand">Chris <span>Crossett</span></a>
+        <p>Ideas for major societal leaps forward. A complete, sourced plan to replace federal taxes with a 10% National Sales Tax and retire the national debt.</p>
+      </div>
+      <div>
+        <h4>The Plan</h4>
+        <ul>
+          <li><a href="federal-reform.html">Overview</a></li>
+          <li><a href="plan.html">The 10-Year Plan</a></li>
+          <li><a href="federal-taxes.html">Federal Tax Reform</a></li>
+          <li><a href="national-sales-tax.html">National Sales Tax</a></li>
+          <li><a href="federal-spending.html">Federal Spending</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Deep Dives</h4>
+        <ul>
+          <li><a href="privatization.html">Privatization</a></li>
+          <li><a href="non-financial-changes.html">Non-Financial Reforms</a></li>
+          <li><a href="why-1-percent.html">Why 1% Interest</a></li>
+          <li><a href="plan-summary.pdf">One-page summary (PDF)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Tools &amp; Info</h4>
+        <ul>
+          <li><a href="calculator.html">Tax Calculator</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="sources.html">Sources</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Chris Crossett</span>
+      <span>Every figure is sourced. See <a href="sources.html">Sources</a>.</span>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+<!-- /@footer -->
+<script src="js/calculator.js"></script>
+</body>
+</html>

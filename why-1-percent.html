@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
 <!-- @head -->
+<meta charset="UTF-8"><script>/* Theme before first paint: saved choice, else dark. */(function(){try{var s=localStorage.getItem('crossett-theme');var d=s?s==='dark':true;if(d)document.documentElement.setAttribute('data-theme','dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c1117">
+<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-serif-4-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
 <!-- /@head -->
 <title>Why 1% Interest Is Achievable — Chris Crossett</title>
 <meta name="description" content="The plan's break-even rate is approximately 1.85%. Above that threshold, debt grows mechanically regardless of operating surplus. The full empirical case, strongest objections engaged.">
@@ -43,11 +50,42 @@
 </head>
 <body>
 <!-- @header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="index.html" class="brand">Chris <span>Crossett</span></a>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li class="has-menu"><button type="button" aria-expanded="false" aria-haspopup="true">The Plan</button>
+          <ul class="menu">
+            <li><a href="federal-reform.html">Overview<small>The three steps in one page</small></a></li>
+            <li><a href="plan.html">The 10-Year Plan<small>Year-by-year buyout and paydown</small></a></li>
+            <li><a href="federal-taxes.html">Federal Tax Reform<small>Six taxes replaced by one</small></a></li>
+            <li><a href="national-sales-tax.html">National Sales Tax<small>10% on consumption, groceries exempt</small></a></li>
+            <li><a href="federal-spending.html">Federal Spending<small>Budget allocation and debt payoff</small></a></li>
+            <li><a href="privatization.html">Privatization<small>What is actually for sale</small></a></li>
+            <li><a href="non-financial-changes.html">Non-Financial Reforms<small>Term limits, consolidation</small></a></li>
+            <li><a href="why-1-percent.html">Why 1% Interest Is Achievable<small>The case and the objections</small></a></li>
+          </ul>
+        </li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="sources.html">Sources</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="calculator.html" class="nav-cta">Tax Calculator</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <button type="button" class="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
+      <svg class="icon-to-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" stroke-linejoin="round"/></svg>
+      <svg class="icon-to-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 <!-- /@header -->
 <main id="main">
 <header class="page-head">
   <div class="wrap narrow">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html#ten-year-plan">10-Year Plan</a> <span aria-hidden="true">›</span> 1% Interest</nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="plan.html">10-Year Plan</a> <span aria-hidden="true">›</span> 1% Interest</nav>
     <p class="eyebrow">The Critical Assumption</p>
     <h1>1% Refinancing Isn't Speculative</h1>
     <p class="lede">The plan depends on refinancing all national debt at 1%. Below the break-even rate of ~1.85%, the plan converges. Above it, debt grows mechanically. Here is the empirical case for staying below threshold — including the strongest objections, engaged honestly.</p>
@@ -63,11 +101,11 @@
 <div class="chart-container">
   <div class="chart-title">The Plan at Two Interest Rates</div>
   <div class="chart-subtitle">Identical revenue and spending; only the interest rate differs, 2026–2069</div>
-  <canvas id="rateChart"></canvas>
-  <div class="chart-source">Plan @ 1%: per Phase 1–2 schedule on the homepage. CBO baseline @ 4.4%: 10-year Treasury rate projection from CBO, <em>The Budget and Economic Outlook: 2026 to 2036</em>.<sup><a href="#fn-1" id="fnref-1" class="footnote-ref" role="doc-noteref" aria-describedby="footnotes-label">1</a></sup></div>
+  <div class="chart tall" id="rateChart"></div>
+  <div class="chart-source">Plan @ 1%: per the Phase 1–2 schedule in <a href="plan.html">The 10-Year Plan</a>. CBO baseline @ 4.4%: 10-year Treasury rate projection from CBO, <em>The Budget and Economic Outlook: 2026 to 2036</em>.<sup><a href="sources.html#why-1" class="footnote-ref" role="doc-noteref">1</a></sup></div>
 </div>
 
-<p>Both lines start at the same point: $39 trillion in 2026. The plan's revenue, spending, and buyout schedule is identical for both. Only the interest rate differs. At 1%, the plan converges to zero by 2069. At CBO's published baseline of 4.4% for the 10-year Treasury,<sup><a href="#fn-1" class="footnote-ref" role="doc-noteref" aria-describedby="footnotes-label">1</a></sup> debt grows past $100T by 2046 and continues climbing. There is no horizon at which the 4.4% trajectory pays off the debt.</p>
+<p>Both lines start at the same point: $39 trillion in 2026. The plan's revenue, spending, and buyout schedule is identical for both. Only the interest rate differs. At 1%, the plan converges to zero by 2069. At CBO's published baseline of 4.4% for the 10-year Treasury,<sup><a href="sources.html#why-1" class="footnote-ref" role="doc-noteref">1</a></sup> debt grows past $100T by 2046 and continues climbing. There is no horizon at which the 4.4% trajectory pays off the debt.</p>
 
 <p>The 1% target is not a preference. It is near the threshold of viability.</p>
 
@@ -75,7 +113,7 @@
 
 <p>The mechanism is well-established sovereign debt arithmetic, often expressed as <em>r vs g</em>: when the average interest rate (<em>r</em>) exceeds the rate of nominal GDP growth (<em>g</em>), debt-to-GDP ratios grow over time regardless of operating surplus.</p>
 
-<p>The plan's specific numbers, drawn from the Phase 2 schedule:<sup><a href="#fn-2" id="fnref-2" class="footnote-ref" role="doc-noteref" aria-describedby="footnotes-label">2</a></sup></p>
+<p>The plan's specific numbers, drawn from the Phase 2 schedule:<sup><a href="sources.html#why-2" class="footnote-ref" role="doc-noteref">2</a></sup></p>
 <ul>
   <li>Year 10 operating surplus: $1.08 trillion</li>
   <li>Year 10 ending debt (under the 1% scenario): $58.4 trillion</li>
@@ -92,7 +130,7 @@
 
 <h3>Pillar 1 — Japan Precedent</h3>
 
-<p>The strongest empirical comparable for a sovereign borrowing at low rates with high debt-to-GDP exists. Japan's general government gross debt exceeds 200% of GDP,<sup><a href="#fn-3" id="fnref-3" class="footnote-ref" role="doc-noteref" aria-describedby="footnotes-label">3</a></sup> the highest of any advanced economy. The Bank of Japan held its policy rate at or below 1% for roughly 30 years, until it raised the rate to 1.25% on September 18, 2026 — its highest in about 31 years, and still low by international standards.<sup><a href="#fn-4" id="fnref-4" class="footnote-ref" role="doc-noteref" aria-describedby="footnotes-label">4</a></sup></p>
+<p>The strongest empirical comparable for a sovereign borrowing at low rates with high debt-to-GDP exists. Japan's general government gross debt exceeds 200% of GDP,<sup><a href="sources.html#why-3" class="footnote-ref" role="doc-noteref">3</a></sup> the highest of any advanced economy. The Bank of Japan held its policy rate at or below 1% for roughly 30 years, until it raised the rate to 1.25% on September 18, 2026 — its highest in about 31 years, and still low by international standards.<sup><a href="sources.html#why-4" class="footnote-ref" role="doc-noteref">4</a></sup></p>
 
 <p>Japan is not a controlled experiment. Its monetary regime, demographic profile, and capital flow patterns differ from the United States. But it is empirical proof that a developed-economy sovereign can sustain debt-to-GDP above 200% with policy rates below 1% — without default, without runaway inflation (Japan averaged near-zero CPI for most of this period), and with continued domestic and international demand for its sovereign debt.</p>
 
@@ -104,7 +142,7 @@
 
 <p>Under the plan, default risk is structurally eliminated. Spending cannot exceed NST revenue. The government cannot run a deficit. There is no scenario in which the U.S. cannot service its debt — only scenarios in which the debt is paid off faster or slower.</p>
 
-<p>The empirical comparable: Switzerland's 10-year sovereign bond yields 0.39% as of May 2026.<sup><a href="#fn-5" id="fnref-5" class="footnote-ref" role="doc-noteref" aria-describedby="footnotes-label">5</a></sup> Switzerland is not Japan; it is a small, fiscally conservative, AAA-rated sovereign. Its yields trade well inside larger sovereign markets because investors price its credit quality close to risk-free. The mechanism is not size or reserve currency status — it is fiscal discipline, transparently structured.</p>
+<p>The empirical comparable: Switzerland's 10-year sovereign bond yields 0.39% as of May 2026.<sup><a href="sources.html#why-5" class="footnote-ref" role="doc-noteref">5</a></sup> Switzerland is not Japan; it is a small, fiscally conservative, AAA-rated sovereign. Its yields trade well inside larger sovereign markets because investors price its credit quality close to risk-free. The mechanism is not size or reserve currency status — it is fiscal discipline, transparently structured.</p>
 
 <p>The plan asks the U.S. to behave more like Switzerland and less like itself. That is a political question, not an economic one.</p>
 
@@ -116,7 +154,7 @@
 
 <p><strong>Second: improving credit quality.</strong> As gross debt declines and the constitutional spending cap holds, U.S. sovereign credit migrates from the current AAA-with-fiscal-risk profile toward unambiguous AAA — closer to the Swiss profile cited above. Credit migration of one notch is associated with sovereign yield reductions of 30–50 basis points in normal markets.</p>
 
-<p>The late 1990s saw both unified federal surpluses (1998–2001) and falling long-term Treasury yields, though the academic literature attributes the yield decline to multiple factors including disinflation and global savings flows.<sup><a href="#fn-6" id="fnref-6" class="footnote-ref" role="doc-noteref" aria-describedby="footnotes-label">6</a></sup> The 1990s aren't a clean controlled experiment, but they're consistent with the mechanism.</p>
+<p>The late 1990s saw both unified federal surpluses (1998–2001) and falling long-term Treasury yields, though the academic literature attributes the yield decline to multiple factors including disinflation and global savings flows.<sup><a href="sources.html#why-6" class="footnote-ref" role="doc-noteref">6</a></sup> The 1990s aren't a clean controlled experiment, but they're consistent with the mechanism.</p>
 
 <h3>Pillar 4 — Fed Cooperation Aligns with Mandate</h3>
 
@@ -132,7 +170,7 @@
 
 <h3>Pillar 5 — Global Demand for Treasuries</h3>
 
-<p>U.S. Treasuries are the world's deepest, most liquid sovereign debt market. They serve as the global reserve asset because no alternative has the necessary depth. The IMF's COFER data tracks this directly: as of Q2 2026, U.S. dollars constitute 56.70% of allocated official foreign exchange reserves<sup><a href="#fn-7" id="fnref-7" class="footnote-ref" role="doc-noteref" aria-describedby="footnotes-label">7</a></sup> — more than the next four currencies combined.</p>
+<p>U.S. Treasuries are the world's deepest, most liquid sovereign debt market. They serve as the global reserve asset because no alternative has the necessary depth. The IMF's COFER data tracks this directly: as of Q2 2026, U.S. dollars constitute 56.70% of allocated official foreign exchange reserves<sup><a href="sources.html#why-7" class="footnote-ref" role="doc-noteref">7</a></sup> — more than the next four currencies combined.</p>
 
 <p>The structural source of this demand is not behavioral, it is liquidity. A central bank holding $500 billion in reserves needs an asset class that can absorb that position without moving the market. The Treasury market can. The Bund market is roughly one-third the size. The JGB market is comparable in size but largely held domestically. The CNY sovereign market is constrained by capital controls. Treasuries remain the only sovereign asset class that scales to global reserve flows.</p>
 
@@ -172,11 +210,11 @@
 
 <p>If real growth is 2% and inflation is 2%, the natural floor for risk-free yields is around 4%. The plan asks for 1% — substantially below this floor. The honest answer: the plan requires either (a) real growth + inflation at unusually low levels, (b) the default risk premium going negative as investors pay a premium for the safety position, or (c) Fed long-end suppression that overrides the natural yield floor. Some combination of all three.</p>
 
-<p>This is the gap the plan makes its hardest case in. It is not impossible — Switzerland's 10-year at 0.39% suggests the floor can be lower than expected when credit quality is right<sup><a href="#fn-5" class="footnote-ref" role="doc-noteref" aria-describedby="footnotes-label">5</a></sup> — but it is the most contested assumption.</p>
+<p>This is the gap the plan makes its hardest case in. It is not impossible — Switzerland's 10-year at 0.39% suggests the floor can be lower than expected when credit quality is right<sup><a href="sources.html#why-5" class="footnote-ref" role="doc-noteref">5</a></sup> — but it is the most contested assumption.</p>
 
 <h3>4. "USD reserve share is eroding"</h3>
 
-<p><em>Steelmanned objection:</em> IMF COFER data shows USD share of allocated official reserves declining from 64% in Q1 2017 to 56.70% in Q2 2026<sup><a href="#fn-7" class="footnote-ref" role="doc-noteref" aria-describedby="footnotes-label">7</a></sup> — a sustained 7-percentage-point loss over eight years. If this trend continues, the structural Treasury demand cited in Pillar 5 weakens. By 2050, USD share could be below 50%. By 2069 (the plan's payoff year), the "global demand at any yield" framing may no longer apply.</p>
+<p><em>Steelmanned objection:</em> IMF COFER data shows USD share of allocated official reserves declining from 64% in Q1 2017 to 56.70% in Q2 2026<sup><a href="sources.html#why-7" class="footnote-ref" role="doc-noteref">7</a></sup> — a sustained 7-percentage-point loss over eight years. If this trend continues, the structural Treasury demand cited in Pillar 5 weakens. By 2050, USD share could be below 50%. By 2069 (the plan's payoff year), the "global demand at any yield" framing may no longer apply.</p>
 
 <p>This is the strongest empirical objection on this page. The trend is real, sustained, and directly contradicts a static reading of Pillar 5.</p>
 
@@ -184,7 +222,7 @@
 
 <table>
   <thead>
-    <tr><th>Currency</th><th>Q4 2025 share<sup><a href="#fn-7" class="footnote-ref" role="doc-noteref" aria-describedby="footnotes-label">7</a></sup></th><th>Structural constraint</th></tr>
+    <tr><th>Currency</th><th>Q4 2025 share<sup><a href="sources.html#why-7" class="footnote-ref" role="doc-noteref">7</a></sup></th><th>Structural constraint</th></tr>
   </thead>
   <tbody>
     <tr><td><strong>USD</strong></td><td>56.70%</td><td>Status quo; the alternative each other currency below is competing against</td></tr>
@@ -200,7 +238,7 @@
 
 <h3>5. "What if rates don't fall to 1%?"</h3>
 
-<p>The honest answer: the plan as constructed does not pay off debt at any rate above its break-even (~1.85%). At 4.4% — CBO's baseline 10-year Treasury projection<sup><a href="#fn-1" class="footnote-ref" role="doc-noteref" aria-describedby="footnotes-label">1</a></sup> — the plan's revenue-spending schedule produces an annual cash flow gap of $2–3 trillion by Year 10 and growing thereafter. Debt rises mechanically, as shown in the chart in Section 1. There is no horizon at which the plan-as-designed converges at 4.4%.</p>
+<p>The honest answer: the plan as constructed does not pay off debt at any rate above its break-even (~1.85%). At 4.4% — CBO's baseline 10-year Treasury projection<sup><a href="sources.html#why-1" class="footnote-ref" role="doc-noteref">1</a></sup> — the plan's revenue-spending schedule produces an annual cash flow gap of $2–3 trillion by Year 10 and growing thereafter. Debt rises mechanically, as shown in the chart in Section 1. There is no horizon at which the plan-as-designed converges at 4.4%.</p>
 
 <p>This does not mean the plan is impossible at 4.4%. It means the plan would need to be a fundamentally different plan, not the same plan with a longer timeline. Adaptive measures that <em>could</em> keep debt-to-GDP declining at 4.4%:</p>
 
@@ -211,7 +249,7 @@
   <li>Accept rising debt-to-GDP for the first decade, with surplus growth gradually catching up to interest expense as nominal GDP compounds</li>
 </ul>
 
-<p>Modeled with these adjustments, the plan converges at 4.4% — but slowly. Debt peaks around $140 trillion in the mid-2070s, then declines as surplus growth (compounding with nominal GDP at 3.5%) eventually overtakes interest growth (compounding with debt at 4.4%). Debt-free arrives around 2115 — roughly 46 years after the 1% scenario's 2069 target, not 20.<sup><a href="#fn-8" id="fnref-8" class="footnote-ref" role="doc-noteref" aria-describedby="footnotes-label">8</a></sup> The plan retains its core thesis — 10% NST replaces all federal taxes, entitlements bought out and sunset, debt eliminated — but on a fundamentally different schedule. 2115 is not 2069 plus interest delay. It is a 46-year extension that requires NST locked at 10% indefinitely, defense permanently below NATO commitments, and absolute debt rising for nearly fifty years to a peak of $140 trillion in 2075.</p>
+<p>Modeled with these adjustments, the plan converges at 4.4% — but slowly. Debt peaks around $140 trillion in the mid-2070s, then declines as surplus growth (compounding with nominal GDP at 3.5%) eventually overtakes interest growth (compounding with debt at 4.4%). Debt-free arrives around 2115 — roughly 46 years after the 1% scenario's 2069 target, not 20.<sup><a href="sources.html#why-8" class="footnote-ref" role="doc-noteref">8</a></sup> The plan retains its core thesis — 10% NST replaces all federal taxes, entitlements bought out and sunset, debt eliminated — but on a fundamentally different schedule. 2115 is not 2069 plus interest delay. It is a 46-year extension that requires NST locked at 10% indefinitely, defense permanently below NATO commitments, and absolute debt rising for nearly fifty years to a peak of $140 trillion in 2075.</p>
 
 <p>The choice between "plan @ 1% works as designed" and "plan @ 4.4% requires structural revision" is not abstract. It is the central uncertainty this page exists to make explicit. The five pillars argue for the 1% scenario being achievable. They are not certainties. If they fail, the plan can still pay off debt — but on a different schedule, with different sacrifices, and at a different cost to the operating budget.</p>
 
@@ -228,167 +266,62 @@
 <p>If the pillars hold, the plan converges by 2069. If they don't, the plan can still pay off the debt — but on a different schedule, with different sacrifices, and at a different cost to the operating budget. That choice is the actual choice this page exists to make explicit.</p>
 
 <div class="post-nav">
-  <a href="index.html#ten-year-plan"><div class="post-nav-label">← Back to</div><div class="post-nav-title">The 10-Year Plan</div></a>
+  <a href="plan.html"><div class="post-nav-label">← Back to</div><div class="post-nav-title">The 10-Year Plan</div></a>
 </div>
 
-<section class="footnotes" role="doc-endnotes">
-  <h2 id="footnotes-label">Sources &amp; Footnotes</h2>
-  <ol>
-    <li id="fn-1">Congressional Budget Office, <em>The Budget and Economic Outlook: 2026 to 2036</em> (February 2026). 10-year Treasury rate projection: 4.1% (2026) → 4.3% (2027) → 4.4% average (2031–2035), driven by rising debt levels and term premium expansion. <a href="https://www.cbo.gov/publication/61882">cbo.gov/publication/61882</a>. <a href="#fnref-1" class="footnote-back" role="doc-backlink" aria-label="Back to reference 1">↩</a></li>
-    <li id="fn-2">Break-even rate calculation: from the Phase 2 schedule on the <a href="index.html#ten-year-plan">10-Year Plan</a>, Year 10 operating surplus is $1.08T and Year 10 ending debt under the 1% scenario is $58.4T. The break-even rate is the rate at which interest expense exactly equals operating surplus: r = surplus ÷ debt = $1.08T ÷ $58.4T ≈ 1.85%. Above this rate, with the plan's revenue and spending profile held constant, debt grows monotonically. <a href="#fnref-2" class="footnote-back" role="doc-backlink" aria-label="Back to reference 2">↩</a></li>
-    <li id="fn-3">International Monetary Fund, <em>World Economic Outlook</em> database (general government gross debt as % of GDP, Japan): above 200% (IMF, <em>Finance &amp; Development</em>, September 2026). Japan remains the most indebted advanced economy. <a href="https://www.imf.org/external/datamapper/profile/JPN">imf.org/external/datamapper/profile/JPN</a>. <a href="#fnref-3" class="footnote-back" role="doc-backlink" aria-label="Back to reference 3">↩</a></li>
-    <li id="fn-4">Bank of Japan, Statement on Monetary Policy, April 28, 2026: uncollateralized overnight call rate held at 0.75%, six-to-three vote with three members (Takata, Tamura, Nakagawa) dissenting in favor of an immediate hike to 1.00%. The BoJ held rates at or below zero for most of the period from 1999 through early 2024 (ZIRP, QE, QQE, NIRP regimes). Normalization has since continued: 1.0% in June 2026, then 1.25% on September 18, 2026 (7–2 vote), the highest in about 31 years. <a href="https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf">boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf</a>. <a href="https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260428a.pdf">boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260428a.pdf</a>. <a href="#fnref-4" class="footnote-back" role="doc-backlink" aria-label="Back to reference 4">↩</a></li>
-    <li id="fn-5">Switzerland 10-year government bond yield, May 2026: 0.39%, eased from an over-eight-month high of 0.45% in early April. As an empirical comparable for "low yields under fiscal discipline," Switzerland trades well inside larger sovereign markets — the mechanism is credit quality, not size or reserve currency status. <a href="https://tradingeconomics.com/switzerland/government-bond-yield">tradingeconomics.com/switzerland/government-bond-yield</a>. <a href="#fnref-5" class="footnote-back" role="doc-backlink" aria-label="Back to reference 5">↩</a></li>
-    <li id="fn-6">Brookings Institution, <em>A Surplus, If We Can Keep It: How the Federal Budget Surplus Happened</em>; Federal Reserve staff working paper, <em>Why Have Long-term Treasury Yields Fallen Since the [Late 20th Century]?</em> (2024). The late-1990s unified budget surpluses (1998–2001, peaking at $237B in FY2000) coincided with declining long-term Treasury yields, but the academic literature attributes the yield decline to a combination of disinflation, global savings flows, and changing inflation expectations rather than the surplus position alone. The 1990s remain a relevant historical reference, not a clean controlled experiment. <a href="https://www.brookings.edu/articles/a-surplus-if-we-can-keep-it-how-the-federal-budget-surplus-happened/">brookings.edu</a> · <a href="https://www.federalreserve.gov/econres/feds/files/2024054pap.pdf">federalreserve.gov</a>. <a href="#fnref-6" class="footnote-back" role="doc-backlink" aria-label="Back to reference 6">↩</a></li>
-    <li id="fn-7">International Monetary Fund, <em>Currency Composition of Official Foreign Exchange Reserves (COFER)</em>, Q2 2026: U.S. dollar share of allocated reserves at 56.70% (down from 57.18% in Q1 2026); EUR 20.60%; CNY 2.11%. Total global reserves: $13.22T. <a href="https://data.imf.org/en/news/imf-data-brief-september-30">IMF data brief, September 30, 2026</a>. Note: starting Q3 2025, IMF eliminated the "unallocated" portion with restated history back to 2000; current series allocates 100% of reserves. <a href="https://data.imf.org/en/datasets/IMF.STA:COFER">data.imf.org/en/datasets/IMF.STA:COFER</a>. <a href="#fnref-7" class="footnote-back" role="doc-backlink" aria-label="Back to reference 7">↩</a></li>
-    <li id="fn-8"><strong>Adaptive-measures model at 4.4%.</strong> Parameters: NST locked at 10% indefinitely (no taper to 7% at Year 10 or 5% at Year 30); defense at 2% of GDP (vs 3% in the existing schedule); all-other-government at $150B (vs $200B); Phase 1 buyout schedule unchanged; nominal GDP growth 3.5%/yr (CBO baseline range); interest rate 4.4% (CBO <em>Budget and Economic Outlook: 2026 to 2036</em> 10-year Treasury baseline). Recurrence: <em>debt(t+1) = debt(t) × 1.044 − surplus(t)</em>, with <em>surplus(t) ≈ 4% of GDP(t) − $150B</em>. Milestone debts ($T): 2026: 39 · 2031 (post-buyout): 70 · 2036: 79 · 2046: 98 · 2056: 118 · 2069: 137 · 2075 (peak): 140 · 2081: 134 · 2091: ~98 · 2106: ~32 · 2115: ~0. The model intentionally uses the most generous adaptive-measures assumption to show that even under best-case parameters, the revised plan takes ~46 years longer than the 1% target. <a href="#fnref-8" class="footnote-back" role="doc-backlink" aria-label="Back to reference 8">↩</a></li>
-  </ol>
-</section>
+<p class="page-sources">The numbered references on this page are listed on the <a href="sources.html#why">Sources page</a>.</p>
 </div></div></section>
 </main>
 <!-- @footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="index.html" class="brand">Chris <span>Crossett</span></a>
+        <p>Ideas for major societal leaps forward. A complete, sourced plan to replace federal taxes with a 10% National Sales Tax and retire the national debt.</p>
+      </div>
+      <div>
+        <h4>The Plan</h4>
+        <ul>
+          <li><a href="federal-reform.html">Overview</a></li>
+          <li><a href="plan.html">The 10-Year Plan</a></li>
+          <li><a href="federal-taxes.html">Federal Tax Reform</a></li>
+          <li><a href="national-sales-tax.html">National Sales Tax</a></li>
+          <li><a href="federal-spending.html">Federal Spending</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Deep Dives</h4>
+        <ul>
+          <li><a href="privatization.html">Privatization</a></li>
+          <li><a href="non-financial-changes.html">Non-Financial Reforms</a></li>
+          <li><a href="why-1-percent.html">Why 1% Interest</a></li>
+          <li><a href="plan-summary.pdf">One-page summary (PDF)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Tools &amp; Info</h4>
+        <ul>
+          <li><a href="calculator.html">Tax Calculator</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="sources.html">Sources</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Chris Crossett</span>
+      <span>Every figure is sourced. See <a href="sources.html">Sources</a>.</span>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
 <!-- /@footer -->
 <!-- page-scripts -->
-<script>
-(function() {
-  const colors = { navy: '#0e3348', gold: '#b8860b', red: '#c0392b' };
-
-  // 1% trajectory: anchor to the existing 10-Year Plan schedule on the homepage,
-  // interpolate linearly between milestones.
-  const planAnchors = {
-    2026: 39.0, 2027: 45.3, 2028: 50.7, 2029: 55.8, 2030: 60.7,
-    2031: 60.4, 2032: 60.1, 2033: 59.7, 2034: 59.3, 2035: 58.9, 2036: 58.4,
-    2046: 50.5, 2056: 35.0, 2066: 8.6, 2069: 0.0
-  };
-  const planYears = Object.keys(planAnchors).map(Number).sort((a, b) => a - b);
-  function planAt(y) {
-    if (planAnchors[y] !== undefined) return planAnchors[y];
-    for (let i = 0; i < planYears.length - 1; i++) {
-      const lo = planYears[i], hi = planYears[i + 1];
-      if (lo <= y && y <= hi) return planAnchors[lo] + (planAnchors[hi] - planAnchors[lo]) * (y - lo) / (hi - lo);
-    }
-    return 0;
-  }
-
-  // 4.4% trajectory: same revenue/spending schedule, varied interest rate.
-  // Phase 1 (Y1-5): operating surplus + asset liquidation + buyout, all per the existing schedule.
-  // Phase 2 (Y6-10): operating surplus only (post-entitlement-sunset).
-  // Phase 3 (Y11+): NST stays at 10% — most generous assumption for the plan at 4.4% —
-  //                 with surplus growing at 3.5% nominal (CBO baseline GDP growth).
-  function compute44() {
-    const phase1Net = [-5.91, -4.95, -4.63, -4.26, +0.87];
-    const phase2Surplus = [0.91, 0.95, 0.99, 1.03, 1.08];
-    const r = 0.044;
-    const debts = [39.0];
-    let d = 39.0;
-    for (let i = 0; i < 5; i++) {
-      const interest = r * d;
-      d = d - (phase1Net[i] - interest);
-      debts.push(d);
-    }
-    for (let i = 0; i < 5; i++) {
-      const interest = r * d;
-      d = d - (phase2Surplus[i] - interest);
-      debts.push(d);
-    }
-    let surplus = phase2Surplus[4];
-    for (let i = 0; i < 33; i++) {
-      surplus *= 1.035;
-      const interest = r * d;
-      d = d - (surplus - interest);
-      if (d < 0) d = 0;
-      debts.push(d);
-    }
-    return debts;
-  }
-
-  const traj44 = compute44();
-  const labels = [], data1 = [], data44 = [];
-  for (let y = 2026; y <= 2069; y++) {
-    labels.push(String(y));
-    data1.push(+planAt(y).toFixed(1));
-    data44.push(+traj44[y - 2026].toFixed(1));
-  }
-
-  const planPointRadius = labels.map(y => (y === '2030' || y === '2069') ? 5 : 0);
-
-  new Chart(document.getElementById('rateChart'), {
-    type: 'line',
-    data: {
-      labels,
-      datasets: [
-        {
-          label: 'CBO baseline @ 4.4%',
-          data: data44,
-          borderColor: colors.red,
-          borderWidth: 3,
-          borderDash: [6, 4],
-          fill: false,
-          tension: 0.25,
-          pointRadius: 0,
-          pointHoverRadius: 5
-        },
-        {
-          label: 'Plan target @ 1%',
-          data: data1,
-          borderColor: colors.navy,
-          backgroundColor: 'rgba(14,51,72,0.10)',
-          borderWidth: 3,
-          fill: true,
-          tension: 0.3,
-          pointRadius: planPointRadius,
-          pointBackgroundColor: colors.gold,
-          pointBorderColor: colors.navy,
-          pointBorderWidth: 2,
-          pointHoverRadius: 6
-        }
-      ]
-    },
-    options: {
-      responsive: true,
-      interaction: { mode: 'index', intersect: false },
-      plugins: {
-        legend: {
-          position: 'top',
-          labels: { font: { family: "'DM Sans', sans-serif", size: 12 }, usePointStyle: true, pointStyle: 'rectRounded', padding: 16 }
-        },
-        tooltip: {
-          callbacks: { label: ctx => ctx.dataset.label + ': $' + ctx.parsed.y.toFixed(1) + 'T' }
-        },
-        annotation: {
-          annotations: {
-            breakevenLabel: {
-              type: 'label',
-              xValue: '2045',
-              yValue: 145,
-              content: ['Break-even ≈ 1.85%', 'Above this, surplus < interest', '→ debt grows mechanically'],
-              backgroundColor: '#f5e6c8',
-              borderColor: '#0e3348',
-              borderWidth: 1,
-              borderRadius: 4,
-              color: '#0e3348',
-              font: { family: "'DM Sans', sans-serif", size: 11, weight: '600' },
-              padding: { top: 6, bottom: 6, left: 8, right: 8 },
-              position: { x: 'center', y: 'center' }
-            }
-          }
-        }
-      },
-      scales: {
-        x: {
-          grid: { color: '#e8e5e0' },
-          ticks: { autoSkip: true, maxTicksLimit: 8, maxRotation: 0, font: { family: "'DM Sans', sans-serif", size: 11 } }
-        },
-        y: {
-          title: { display: true, text: 'National Debt ($ Trillions)', font: { family: "'DM Sans', sans-serif" } },
-          grid: { color: '#e8e5e0' },
-          beginAtZero: true,
-          ticks: { callback: v => '$' + v + 'T', font: { family: "'DM Sans', sans-serif", size: 11 } }
-        }
-      }
-    }
-  });
-})();
-</script>
+<script src="vendor/echarts.min.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/plan-data.js"></script>
+<script src="js/why-charts.js"></script>
 </body>
 </html>

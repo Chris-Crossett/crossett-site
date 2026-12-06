@@ -97,13 +97,13 @@
   <div class="stat-item"><div class="number">$40.7T</div><div class="desc">National Debt (Nov 2026)</div></div>
 </div>
 
-<p>The US Federal Government spent $7.4 trillion in FY2026 while collecting only $5.4 trillion in revenue — a deficit of $1.99 trillion added to a national debt that now exceeds $40 trillion. Net interest alone consumed about $1.14 trillion, or 15% of all spending. This is unsustainable. For the full 10-year implementation roadmap with year-by-year pro-forma financials, see <a href="index.html#ten-year-plan">The 10-Year Plan</a> on the homepage.</p>
+<p>The US Federal Government spent $7.4 trillion in FY2026 while collecting only $5.4 trillion in revenue — a deficit of $1.99 trillion added to a national debt that now exceeds $40 trillion. Net interest alone consumed about $1.14 trillion, or 15% of all spending. This is unsustainable. For the full 10-year implementation roadmap with year-by-year pro-forma financials, see <a href="plan.html">The 10-Year Plan</a>.</p>
 
 <!-- Current Spending Chart -->
 <div class="chart-container">
   <div class="chart-title">Where Federal Dollars Go (FY2026)</div>
   <div class="chart-subtitle">Total Spending: $7.4 Trillion</div>
-  <canvas id="spendingDonut"></canvas>
+  <div class="chart" id="spendingDonut"></div>
   <div class="chart-source">Data: Congressional Budget Office, <em>Monthly Budget Review: Summary for Fiscal Year 2026</em> (November 2026), total outlays $7,396B. Defense is CBO's FY2025 DoD-military figure ($891B) plus CBO's reported FY2026 increase ($48B). "All other" is the remainder.</div>
 </div>
 
@@ -116,7 +116,7 @@
 <div class="chart-container">
   <div class="chart-title">Proposed Budget Allocation</div>
   <div class="chart-subtitle">10% National Sales Tax Revenue (~$1.8T)</div>
-  <canvas id="allocationDonut"></canvas>
+  <div class="chart short" id="allocationDonut"></div>
 </div>
 
 <table>
@@ -151,7 +151,7 @@
 <div class="chart-container">
   <div class="chart-title">Projected National Debt Payoff</div>
   <div class="chart-subtitle">Starting from $39T (March 2026) — assumes 1.0% refinanced interest rate</div>
-  <canvas id="debtTimeline"></canvas>
+  <div class="chart" id="debtTimeline"></div>
   <div class="chart-source">Projection model based on current Treasury data. Interest rate: 1.0% (refinanced)</div>
 </div>
 
@@ -179,6 +179,7 @@
 <h3>How to Sunset Medicaid &amp; Federal Unemployment</h3>
 <p>Provide 18 month notice and end in entirety.</p>
 
+<p class="page-sources">Sources and dates for the figures on this page: <a href="sources.html#figures">Sources, current federal figures</a>.</p>
 <div class="post-nav">
   <a href="national-sales-tax.html"><div class="post-nav-label">← Previous</div><div class="post-nav-title">National Sales Tax</div></a>
   <a href="non-financial-changes.html"><div class="post-nav-label">Next →</div><div class="post-nav-title">Non-Financial Reforms</div></a>
@@ -232,118 +233,8 @@
 <script src="js/main.js"></script>
 <!-- /@footer -->
 <!-- page-scripts -->
-<script>
-const colors = {
-  navy: '#0e3348', blue: '#1a5276', teal: '#148f77', gold: '#b8860b',
-  red: '#c0392b', gray: '#6e7681', lightBlue: '#5dade2', green: '#27ae60',
-  orange: '#e67e22', purple: '#8e44ad'
-};
-
-// Spending Donut
-new Chart(document.getElementById('spendingDonut'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Social Security — $1,654B', 'Net Interest — $1,143B', 'Medicare — $1,069B', 'National Defense — $939B', 'All Other (incl. Medicaid, income security, veterans) — $2,591B'],
-    datasets: [{
-      data: [1654, 1143, 1069, 939, 2591],
-      backgroundColor: [colors.navy, colors.red, colors.teal, colors.blue, colors.gray],
-      borderWidth: 2, borderColor: '#fff', hoverOffset: 8
-    }]
-  },
-  options: {
-    responsive: true, cutout: '55%',
-    plugins: {
-      legend: { position: 'bottom', labels: { padding: 14, font: { family: "'DM Sans', sans-serif", size: 11 }, usePointStyle: true, pointStyle: 'rectRounded' } },
-      tooltip: { callbacks: { label: function(ctx) { return ctx.label + ' (' + (ctx.parsed / 73.96).toFixed(1) + '%)'; } } }
-    }
-  }
-});
-
-// Proposed Allocation Donut
-new Chart(document.getElementById('allocationDonut'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Defense & Related (4%) — $720B', 'Social Program Payback (3%) — $540B', 'National Debt Repayment (2%) — $360B', 'All Other / Non-Defense (1%) — $180B'],
-    datasets: [{
-      data: [720, 540, 360, 180],
-      backgroundColor: [colors.blue, colors.gold, colors.red, colors.gray],
-      borderWidth: 2, borderColor: '#fff', hoverOffset: 8
-    }]
-  },
-  options: {
-    responsive: true, cutout: '55%',
-    plugins: {
-      legend: { position: 'bottom', labels: { padding: 14, font: { family: "'DM Sans', sans-serif", size: 12 }, usePointStyle: true, pointStyle: 'rectRounded' } }
-    }
-  }
-});
-
-// Debt Payoff Timeline
-function calculateDebt(annualPayment) {
-  const startDebt = 39000; // $39T in billions
-  const interestRate = 0.01;
-  const years = [];
-  const debts = [];
-  let debt = startDebt;
-  let year = 2026;
-  while (debt > 0 && year <= 2100) {
-    years.push(year);
-    debts.push(Math.max(0, debt / 1000)); // convert to trillions
-    const interest = debt * interestRate;
-    debt = debt + interest - annualPayment;
-    year++;
-  }
-  if (debt <= 0) { years.push(year); debts.push(0); }
-  return { years, debts, payoffYear: debt <= 0 ? year : null };
-}
-
-let debtChart;
-function updateDebtChart(annualPayment) {
-  const result = calculateDebt(annualPayment);
-  document.getElementById('repaymentLabel').textContent = '$' + annualPayment + 'B';
-  if (result.payoffYear) {
-    const yearsToPayoff = result.payoffYear - 2026;
-    document.getElementById('payoffResult').textContent = '~' + yearsToPayoff + ' years to pay off';
-    document.getElementById('payoffYear').textContent = 'Debt-free by approximately ' + result.payoffYear;
-  } else {
-    document.getElementById('payoffResult').textContent = 'Debt continues to grow';
-    document.getElementById('payoffYear').textContent = 'Annual payment does not exceed interest — increase repayment';
-  }
-  if (debtChart) {
-    debtChart.data.labels = result.years;
-    debtChart.data.datasets[0].data = result.debts;
-    debtChart.update();
-  } else {
-    debtChart = new Chart(document.getElementById('debtTimeline'), {
-      type: 'line',
-      data: {
-        labels: result.years,
-        datasets: [{
-          label: 'National Debt ($T)',
-          data: result.debts,
-          borderColor: colors.navy,
-          backgroundColor: 'rgba(14,51,72,0.08)',
-          fill: true, tension: 0.3, pointRadius: 0, borderWidth: 3
-        }]
-      },
-      options: {
-        responsive: true,
-        plugins: {
-          legend: { display: false },
-          tooltip: { callbacks: { label: function(ctx) { return '$' + ctx.parsed.y.toFixed(1) + ' Trillion'; } } }
-        },
-        scales: {
-          x: { grid: { color: '#e8e5e0' }, ticks: { font: { family: "'DM Sans', sans-serif", size: 11 }, maxTicksLimit: 12 } },
-          y: { title: { display: true, text: 'Debt ($ Trillions)', font: { family: "'DM Sans', sans-serif" } }, grid: { color: '#e8e5e0' }, beginAtZero: true }
-        }
-      }
-    });
-  }
-}
-
-// Initialize
-updateDebtChart(360);
-document.getElementById('repaymentSlider').addEventListener('input', function() { updateDebtChart(parseInt(this.value)); });
-</script>
+<script src="vendor/echarts.min.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/spending-charts.js"></script>
 </body>
 </html>

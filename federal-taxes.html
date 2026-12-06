@@ -101,7 +101,7 @@
 <div class="chart-container">
   <div class="chart-title">Current Federal Revenue Breakdown (FY2025)</div>
   <div class="chart-subtitle">Total: $5.23 Trillion — Source: U.S. Treasury</div>
-  <canvas id="revenueDonut"></canvas>
+  <div class="chart" id="revenueDonut"></div>
   <div class="chart-source">Data: U.S. Treasury Combined Statement FY2025</div>
 </div>
 
@@ -114,7 +114,7 @@
 <div class="chart-container">
   <div class="chart-title">Current System vs. Proposed System</div>
   <div class="chart-subtitle">Simplification from 6 tax categories to 1</div>
-  <canvas id="comparisonBar"></canvas>
+  <div class="chart" id="comparisonBar"></div>
 </div>
 
 <hr>
@@ -191,6 +191,7 @@
 
 <div class="chart-source">Data: U.S. Treasury Combined Statement FY2025 (current revenue), BEA Personal Consumption Expenditures Q4 2025 (taxable base)</div>
 
+<p class="page-sources">Sources and dates for the figures on this page: <a href="sources.html#figures">Sources, current federal figures</a>.</p>
 <div class="post-nav">
   <a href="federal-reform.html"><div class="post-nav-label">← Previous</div><div class="post-nav-title">Federal Reform Overview</div></a>
   <a href="national-sales-tax.html"><div class="post-nav-label">Next →</div><div class="post-nav-title">National Sales Tax</div></a>
@@ -244,58 +245,8 @@
 <script src="js/main.js"></script>
 <!-- /@footer -->
 <!-- page-scripts -->
-<script>
-// Color palette
-const colors = {
-  navy: '#0e3348', blue: '#1a5276', teal: '#148f77', gold: '#b8860b',
-  red: '#c0392b', gray: '#6e7681', lightBlue: '#5dade2', green: '#27ae60',
-  orange: '#e67e22', purple: '#8e44ad'
-};
-
-// Revenue Donut
-new Chart(document.getElementById('revenueDonut'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Individual Income Tax — $2,656B', 'Social Insurance / Payroll — $1,748B', 'Corporate Income Tax — $452B', 'Customs Duties — $195B', 'Excise Taxes — $106B', 'Estate, Gift & Other — $78B'],
-    datasets: [{
-      data: [2656, 1748, 452, 195, 106, 78],
-      backgroundColor: [colors.navy, colors.blue, colors.gold, colors.teal, colors.orange, colors.gray],
-      borderWidth: 2, borderColor: '#fff', hoverOffset: 8
-    }]
-  },
-  options: {
-    responsive: true, maintainAspectRatio: true,
-    cutout: '55%',
-    plugins: {
-      legend: { position: 'bottom', labels: { padding: 16, font: { family: "'DM Sans', sans-serif", size: 12 }, usePointStyle: true, pointStyle: 'rectRounded' } },
-      tooltip: { callbacks: { label: function(ctx) { return ctx.label + ' (' + (ctx.parsed / 52.35).toFixed(1) + '%)'; } } }
-    }
-  }
-});
-
-// Comparison Bar Chart
-new Chart(document.getElementById('comparisonBar'), {
-  type: 'bar',
-  data: {
-    labels: ['Individual Income', 'Payroll / Social Ins.', 'Corporate Income', 'Excise', 'Customs & Other', '10% National Sales Tax'],
-    datasets: [
-      { label: 'Current System ($B)', data: [2656, 1748, 452, 106, 273, 0], backgroundColor: colors.navy, borderRadius: 4 },
-      { label: 'Proposed System ($B)', data: [0, 0, 0, 0, 0, 1800], backgroundColor: colors.gold, borderRadius: 4 }
-    ]
-  },
-  options: {
-    responsive: true, maintainAspectRatio: true,
-    indexAxis: 'y',
-    plugins: {
-      legend: { position: 'top', labels: { font: { family: "'DM Sans', sans-serif", size: 12 }, usePointStyle: true, pointStyle: 'rectRounded', padding: 16 } },
-      tooltip: { callbacks: { label: function(ctx) { return ctx.dataset.label + ': $' + ctx.parsed.x + 'B'; } } }
-    },
-    scales: {
-      x: { title: { display: true, text: 'Billions ($)', font: { family: "'DM Sans', sans-serif" } }, grid: { color: '#e8e5e0' } },
-      y: { grid: { display: false }, ticks: { font: { family: "'DM Sans', sans-serif", size: 11 } } }
-    }
-  }
-});
-</script>
+<script src="vendor/echarts.min.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/taxes-charts.js"></script>
 </body>
 </html>

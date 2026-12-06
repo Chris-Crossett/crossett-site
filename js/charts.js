@@ -82,9 +82,8 @@
     return {
       animationDuration: 500,
       textStyle: { fontFamily: t.font },
-      grid: { left: 8, right: spec.rightPad || 24, top: spec.series.length > 1 ? 52 : 36, bottom: 8, containLabel: true },
-      legend: spec.series.length > 1 ? { top: 0, left: 0, icon: spec.type === 'line' ? 'path://M0,0 L14,0' : 'roundRect', itemWidth: 14, itemHeight: spec.type === 'line' ? 2 : 10,
-        itemStyle: spec.type === 'line' ? { borderWidth: 2 } : undefined,
+      grid: { left: 8, right: spec.rightPad || 24, top: spec.series.length > 1 ? 64 : 40, bottom: 8, containLabel: true },
+      legend: spec.series.length > 1 ? { top: 0, left: 0, icon: spec.type === 'line' ? 'rect' : 'roundRect', itemWidth: 16, itemHeight: spec.type === 'line' ? 3 : 10,
         textStyle: { color: t.ink2, fontFamily: t.font, fontSize: 12 } } : undefined,
       tooltip: { trigger: 'axis', axisPointer: { type: spec.type === 'line' ? 'line' : 'shadow', lineStyle: { color: t.axis } },
         backgroundColor: t.surface, borderColor: t.grid, textStyle: { color: t.ink, fontFamily: t.font, fontSize: 13 },
@@ -108,12 +107,21 @@
     }
     const chart = echarts.init(el, null, { renderer: 'svg' });
     chart.setOption(option(spec, tokens()));
-    charts.push({ chart, spec });
+    charts.push({ el, chart, spec });
     if (spec.table !== false) buildTable(el, spec);
     return chart;
+  }
+  // Replace a chart's data (e.g. from a slider) and rebuild its table view.
+  function update(el, spec) {
+    const entry = charts.find((c) => c.el === el);
+    if (!entry) return render(el, spec);
+    entry.spec = spec;
+    entry.chart.setOption(option(spec, tokens()), true);
+    const next = el.nextElementSibling;
+    if (next && next.classList.contains('chart-table')) { const open = next.open; next.remove(); buildTable(el, spec); el.nextElementSibling.open = open; }
   }
   window.addEventListener('themechange', () => charts.forEach(({ chart, spec }) => chart.setOption(option(spec, tokens()), true)));
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => charts.forEach(({ chart }) => chart.resize()), 120); });
 
-  window.SiteChart = { render, fmt };
+  window.SiteChart = { render, update, fmt };
 })();
