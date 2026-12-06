@@ -10,11 +10,11 @@
   });
   SiteChart.render(document.getElementById('comparisonBar'), {
     type: 'hbar', format: 'b', categories: ['Individual Income', 'Payroll / Social Ins.', 'Corporate Income', 'Excise', 'Customs & Other', '10% National Sales Tax'],
-    axisFormat: (v) => '$' + v.toLocaleString('en-US') + 'B', rightPad: 24,
+    axisFormat: (v) => '$' + v.toLocaleString('en-US') + 'B', rightPad: 64,
     aria: 'Bar chart comparing the current system, five taxes totalling $5,235 billion, with the proposed system, one 10% National Sales Tax raising about $1,800 billion.',
     series: [
-      { name: 'Current System ($B)', data: [2656, 1748, 452, 106, 273, 0], slot: 2 },
-      { name: 'Proposed System ($B)', data: [0, 0, 0, 0, 0, 1800], slot: 1 },
+      { name: 'Current System ($B)', data: [2656, 1748, 452, 106, 273, null], slot: 2, stack: 'cmp', labels: true },
+      { name: 'Proposed System ($B)', data: [null, null, null, null, null, 1800], slot: 1, stack: 'cmp', labels: true },
     ],
     table: { firstHeader: 'Tax' },
   });

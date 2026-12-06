@@ -47,17 +47,32 @@
     el.insertAdjacentElement('afterend', holder);
   }
 
-  function option(spec, t) {
+  // Round up to 1, 2 or 5 times a power of ten.
+  function niceCeil(x) {
+    const p = Math.pow(10, Math.floor(Math.log10(x)));
+    return [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].map((m) => m * p).find((n) => n >= x);
+  }
+
+  function option(spec, t, width) {
     const f = fmt[spec.format] || ((v) => String(v));
     const horizontal = spec.type === 'hbar';
     const cat = { type: 'category', data: spec.categories, boundaryGap: spec.type !== 'line',
       axisLine: { lineStyle: { color: t.axis } }, axisTick: { show: false },
-      axisLabel: { color: t.ink2, fontFamily: t.font, fontSize: 12, hideOverlap: true } };
+      axisLabel: Object.assign({ color: t.ink2, fontFamily: t.font, fontSize: 12, hideOverlap: true },
+        // Horizontal bars: category names wrap inside a third of the chart, so a
+        // long name cannot squeeze the bars off a phone screen.
+        horizontal ? { width: Math.max(90, Math.min(200, Math.round((width || 600) * 0.32))), overflow: 'break', lineHeight: 15 } : {}) };
     const val = { type: 'value', name: spec.yName || '', nameLocation: 'end', nameGap: 14,
       nameTextStyle: { color: t.ink2, fontFamily: t.font, fontSize: 12, align: horizontal ? 'right' : 'left' },
-      min: spec.yMin, max: spec.yMax, splitNumber: 5,
+      min: spec.yMin, splitNumber: 5,
+      // Horizontal bars with value labels: leave headroom so the label at the
+      // end of the longest bar is not cut off on narrow screens.
+      max: spec.yMax !== undefined ? spec.yMax : (horizontal && spec.series.some((s) => s.labels) ? (v) => niceCeil(v.max * 1.2) : undefined),
       splitLine: { lineStyle: { color: t.grid, width: 1 } },
-      axisLabel: { color: t.ink2, fontFamily: t.font, fontSize: 12, formatter: spec.axisFormat || ((v) => v) } };
+      axisLabel: { color: t.ink2, fontFamily: t.font, fontSize: 12, formatter: spec.axisFormat || ((v) => v), hideOverlap: true,
+        // Every bar carries its own value label, so the value axis numbers are
+        // redundant and, on a phone, collide.
+        show: !(horizontal && spec.series.some((s) => s.labels)) } };
     const series = spec.series.map((s, i) => {
       const color = t.series[(s.slot || i + 1) - 1];
       const base = { name: s.name, data: s.data, itemStyle: { color }, emphasis: { focus: 'series' } };
@@ -106,7 +121,7 @@
       return;
     }
     const chart = echarts.init(el, null, { renderer: 'svg' });
-    chart.setOption(option(spec, tokens()));
+    chart.setOption(option(spec, tokens(), el.clientWidth));
     charts.push({ el, chart, spec });
     if (spec.table !== false) buildTable(el, spec);
     return chart;
@@ -116,12 +131,12 @@
     const entry = charts.find((c) => c.el === el);
     if (!entry) return render(el, spec);
     entry.spec = spec;
-    entry.chart.setOption(option(spec, tokens()), true);
+    entry.chart.setOption(option(spec, tokens(), el.clientWidth), true);
     const next = el.nextElementSibling;
     if (next && next.classList.contains('chart-table')) { const open = next.open; next.remove(); buildTable(el, spec); el.nextElementSibling.open = open; }
   }
-  window.addEventListener('themechange', () => charts.forEach(({ chart, spec }) => chart.setOption(option(spec, tokens()), true)));
-  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => charts.forEach(({ chart }) => chart.resize()), 120); });
+  window.addEventListener('themechange', () => charts.forEach(({ el, chart, spec }) => chart.setOption(option(spec, tokens(), el.clientWidth), true)));
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => charts.forEach(({ el, chart, spec }) => { chart.resize(); if (spec.type === 'hbar') chart.setOption(option(spec, tokens(), el.clientWidth), true); }), 120); });
 
   window.SiteChart = { render, update, fmt };
 })();

@@ -379,3 +379,9 @@ details.disclosure[open] > summary { margin-bottom: .75rem; }
   .page-head h1, .page-head .lede { color: #000; }
   a { color: #000; }
 }
+
+/* Narrow screens: wide tables scroll inside themselves; long URLs wrap. */
+@media (max-width: 640px) {
+  .article-content table:not(.table-scroll table) { display: block; overflow-x: auto; max-width: 100%; }
+}
+.source-list a, .footnotes a { overflow-wrap: anywhere; }
