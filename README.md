@@ -23,12 +23,6 @@ crossett-site/
 ├── federal-spending.html      # Federal Government Spending
 ├── non-financial-changes.html # Non-Financial Reforms
 ├── privatization.html         # Privatization
-├── state-govt.html            # State Government
-├── county-govt.html           # County Government
-├── local-govt.html            # Local Government
-├── mortgages.html             # Mortgage Reform
-├── real-estate.html           # Real Estate Reform
-├── daily-finance.html         # Daily Finance
 ├── about.html                 # About Me
 ├── contact.html               # Contact
 ├── css/
@@ -70,7 +64,7 @@ GitHub Pages will automatically redeploy within ~60 seconds of each push.
 - "Add a new page about healthcare reform to the site"
 - "Update the National Sales Tax page with new 2026 data"
 - "Add a dark mode toggle to the navigation"
-- "Improve the mobile layout on the mortgages page"
+- "Improve the mobile layout on the privatization page"
 
 Claude Code will see the full project structure and can edit any file directly.
 
