@@ -21,7 +21,7 @@
   });
   SiteChart.render(document.getElementById('debt10Chart'), {
     type: 'bar', format: 't1', categories: phase1.years.concat(phase2.years), yName: 'Ending debt ($ trillions)', axisFormat: (v) => '$' + v + 'T',
-    aria: 'Bar chart of ending debt in Years 1 to 10: $45.3 trillion in Year 1, peaking at $60.7 trillion in Year 4, falling to $58.4 trillion in Year 10.',
+    aria: 'Bar chart of ending debt in Years 1 to 10: $45.8 trillion in Year 1, peaking at $62.6 trillion in Year 4, falling to $60.5 trillion in Year 10.',
     series: [{ name: 'Ending debt', data: phase1.debt.concat(phase2.debt), slot: 1, labels: true }],
     table: { firstHeader: '' },
   });

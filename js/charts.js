@@ -94,10 +94,11 @@
         label: s.labels ? { show: true, position: horizontal ? 'right' : 'top', color: t.ink, fontFamily: t.font, fontSize: 12, fontWeight: 600, formatter: (p) => f(p.value) } : undefined,
       });
     });
+    // grid.top leaves room for the legend; more than 3 series can wrap to 2 lines.
     return {
       animationDuration: 500,
       textStyle: { fontFamily: t.font },
-      grid: { left: 8, right: spec.rightPad || 24, top: spec.series.length > 1 ? 64 : 40, bottom: 8, containLabel: true },
+      grid: { left: 8, right: spec.rightPad || 24, top: spec.series.length > 3 ? 92 : spec.series.length > 1 ? 64 : 40, bottom: 8, containLabel: true },
       legend: spec.series.length > 1 ? { top: 0, left: 0, icon: spec.type === 'line' ? 'rect' : 'roundRect', itemWidth: 16, itemHeight: spec.type === 'line' ? 3 : 10,
         textStyle: { color: t.ink2, fontFamily: t.font, fontSize: 12 } } : undefined,
       tooltip: { trigger: 'axis', axisPointer: { type: spec.type === 'line' ? 'line' : 'shadow', lineStyle: { color: t.axis } },

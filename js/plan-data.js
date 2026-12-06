@@ -7,9 +7,9 @@
 
   // Gross federal debt under the plan, $T (10-Year Plan tables + milestones).
   const planAnchors = {
-    2026: 39.0, 2027: 45.3, 2028: 50.7, 2029: 55.8, 2030: 60.7,
-    2031: 60.4, 2032: 60.1, 2033: 59.7, 2034: 59.3, 2035: 58.9, 2036: 58.4,
-    2046: 50.5, 2056: 35.0, 2066: 8.6, 2069: 0.0,
+    2026: 39.0, 2027: 45.8, 2028: 51.7, 2029: 57.3, 2030: 62.6,
+    2031: 62.3, 2032: 62.1, 2033: 61.7, 2034: 61.4, 2035: 60.9, 2036: 60.5,
+    2046: 52.8, 2056: 37.7, 2066: 11.4, 2069: 0.5, 2070: 0.0,
   };
   const planYears = Object.keys(planAnchors).map(Number).sort((a, b) => a - b);
   function planAt(y) {
@@ -49,7 +49,7 @@
 
   // Same revenue/spending schedule at a 4.4% rate (Why 1%, footnote 8 model).
   function at44(from, to) {
-    const phase1Net = [-5.91, -4.95, -4.63, -4.26, +0.87];
+    const phase1Net = [-6.385, -5.425, -5.105, -4.735, +0.87]; // operating surplus + asset sales - buyout
     const phase2Surplus = [0.91, 0.95, 0.99, 1.03, 1.08];
     const r = 0.044;
     const debts = [39.0];
@@ -57,7 +57,7 @@
     for (let i = 0; i < 5; i++) { d = d - (phase1Net[i] - r * d); debts.push(d); }
     for (let i = 0; i < 5; i++) { d = d - (phase2Surplus[i] - r * d); debts.push(d); }
     let surplus = phase2Surplus[4];
-    for (let i = 0; i < 33; i++) { surplus *= 1.035; d = d - (surplus - r * d); if (d < 0) d = 0; debts.push(d); }
+    for (let i = 0; i < 34; i++) { surplus *= 1.035; d = d - (surplus - r * d); if (d < 0) d = 0; debts.push(d); }
     return debts.slice(from - 2026, to - 2026 + 1);
   }
 
@@ -67,18 +67,18 @@
   const phase1 = {
     years: ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'],
     revenue: [1.84, 1.90, 1.97, 2.04, 2.11],
-    assets: [1.00, 1.00, 1.00, 1.00, 0],
+    assets: [0.525, 0.525, 0.525, 0.525, 0], // $2.1T over 4 years (Privatization page)
     operations: [-2.00, -1.10, -0.85, -0.55, -1.23], // defense + all other + Medicaid
-    interest: [-0.39, -0.45, -0.51, -0.56, -0.61],
+    interest: [-0.39, -0.46, -0.52, -0.57, -0.63],
     buyout: [-6.75, -6.75, -6.75, -6.75, 0],
-    debt: [45.3, 50.7, 55.8, 60.7, 60.4],
+    debt: [45.8, 51.7, 57.3, 62.6, 62.3],
   };
   const phase2 = {
     years: ['Year 6', 'Year 7', 'Year 8', 'Year 9', 'Year 10'],
     surplus: [0.91, 0.95, 0.99, 1.03, 1.08],
-    interest: [-0.60, -0.60, -0.60, -0.59, -0.59],
-    paydown: [0.31, 0.35, 0.39, 0.44, 0.49],
-    debt: [60.1, 59.7, 59.3, 58.9, 58.4],
+    interest: [-0.62, -0.62, -0.62, -0.61, -0.61],
+    paydown: [0.29, 0.33, 0.37, 0.42, 0.47],
+    debt: [62.1, 61.7, 61.4, 60.9, 60.5],
   };
 
   window.PlanData = { planAt, statusQuoSeries, at44, years, phase1, phase2 };
