@@ -6,7 +6,7 @@
 <meta name="description" content="How a structurally balanced federal budget eliminates the $39 trillion debt by 2069. Phase 1 buyout, Phase 2 paydown, with interactive debt-trajectory charts.">
 <link rel="canonical" href="https://chris.crossett.net/federal-spending.html">
 <meta property="og:title" content="Federal Spending Reform — Balanced Budget Plan">
-<meta property="og:description" content="Cut $7.1T federal spending to $1.8T. Allocate 4% defense, 3% entitlement buyout, 2% debt, 1% other.">
+<meta property="og:description" content="Cut $7.4T federal spending to $1.8T. Allocate 4% defense, 3% entitlement buyout, 2% debt, 1% other.">
 <meta property="og:url" content="https://chris.crossett.net/federal-spending.html">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,19 +55,19 @@
 <section class="article"><div class="container"><div class="article-content">
 
 <div class="stat-row">
-  <div class="stat-item"><div class="number">$7.1T</div><div class="desc">FY2025 Total Spending</div></div>
-  <div class="stat-item"><div class="number">$1.78T</div><div class="desc">FY2025 Deficit</div></div>
-  <div class="stat-item"><div class="number">$39T</div><div class="desc">National Debt (Mar 2026)</div></div>
+  <div class="stat-item"><div class="number">$7.4T</div><div class="desc">FY2026 Total Spending</div></div>
+  <div class="stat-item"><div class="number">$1.99T</div><div class="desc">FY2026 Deficit</div></div>
+  <div class="stat-item"><div class="number">$40.7T</div><div class="desc">National Debt (Nov 2026)</div></div>
 </div>
 
-<p>The US Federal Government spent $7.1 trillion in FY2025 while collecting only $5.3 trillion in revenue — a deficit of $1.78 trillion added to a national debt that now exceeds $39 trillion. Interest payments alone consumed $962 billion, or 14% of all spending. This is unsustainable. For the full 10-year implementation roadmap with year-by-year pro-forma financials, see <a href="index.html#ten-year-plan">The 10-Year Plan</a> on the homepage.</p>
+<p>The US Federal Government spent $7.4 trillion in FY2026 while collecting only $5.4 trillion in revenue — a deficit of $1.99 trillion added to a national debt that now exceeds $40 trillion. Net interest alone consumed about $1.14 trillion, or 15% of all spending. This is unsustainable. For the full 10-year implementation roadmap with year-by-year pro-forma financials, see <a href="index.html#ten-year-plan">The 10-Year Plan</a> on the homepage.</p>
 
 <!-- Current Spending Chart -->
 <div class="chart-container">
-  <div class="chart-title">Where Federal Dollars Go (FY2025)</div>
-  <div class="chart-subtitle">Total Spending: $7.1 Trillion</div>
+  <div class="chart-title">Where Federal Dollars Go (FY2026)</div>
+  <div class="chart-subtitle">Total Spending: $7.4 Trillion</div>
   <canvas id="spendingDonut"></canvas>
-  <div class="chart-source">Data: USAFacts / Office of Management and Budget, FY2025</div>
+  <div class="chart-source">Data: Congressional Budget Office, <em>Monthly Budget Review: Summary for Fiscal Year 2026</em> (November 2026), total outlays $7,396B. Defense is CBO's FY2025 DoD-military figure ($891B) plus CBO's reported FY2026 increase ($48B). "All other" is the remainder.</div>
 </div>
 
 <h2>Budget Allocation: 10% National Sales Tax</h2>
@@ -107,8 +107,8 @@
   <label>Annual Debt Repayment: <strong id="repaymentLabel">$360B</strong></label>
   <input type="range" id="repaymentSlider" min="200" max="800" value="360" step="20">
   <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--color-ink-muted);"><span>$200B/yr</span><span>$500B/yr</span><span>$800B/yr</span></div>
-  <div class="debt-result" id="payoffResult">~41 years to pay off</div>
-  <div class="debt-result-sub" id="payoffYear">Debt-free by approximately 2067</div>
+  <div class="debt-result" id="payoffResult">Debt continues to grow</div>
+  <div class="debt-result-sub" id="payoffYear">Annual payment does not exceed interest — increase repayment</div>
 </div>
 
 <div class="chart-container">
@@ -163,10 +163,10 @@ const colors = {
 new Chart(document.getElementById('spendingDonut'), {
   type: 'doughnut',
   data: {
-    labels: ['Social Security — $1,461B', 'National Defense — $874B', 'Net Interest — $962B', 'Medicare — $869B', 'Health (Medicaid etc.) — $889B', 'Income Security — $671B', 'Veterans — $351B', 'Other — $1,023B'],
+    labels: ['Social Security — $1,654B', 'Net Interest — $1,143B', 'Medicare — $1,069B', 'National Defense — $939B', 'All Other (incl. Medicaid, income security, veterans) — $2,591B'],
     datasets: [{
-      data: [1461, 874, 962, 869, 889, 671, 351, 1023],
-      backgroundColor: [colors.navy, colors.blue, colors.red, colors.teal, colors.green, colors.gold, colors.purple, colors.gray],
+      data: [1654, 1143, 1069, 939, 2591],
+      backgroundColor: [colors.navy, colors.red, colors.teal, colors.blue, colors.gray],
       borderWidth: 2, borderColor: '#fff', hoverOffset: 8
     }]
   },
@@ -174,7 +174,7 @@ new Chart(document.getElementById('spendingDonut'), {
     responsive: true, cutout: '55%',
     plugins: {
       legend: { position: 'bottom', labels: { padding: 14, font: { family: "'DM Sans', sans-serif", size: 11 }, usePointStyle: true, pointStyle: 'rectRounded' } },
-      tooltip: { callbacks: { label: function(ctx) { return ctx.label + ' (' + (ctx.parsed / 71).toFixed(1) + '%)'; } } }
+      tooltip: { callbacks: { label: function(ctx) { return ctx.label + ' (' + (ctx.parsed / 73.96).toFixed(1) + '%)'; } } }
     }
   }
 });
