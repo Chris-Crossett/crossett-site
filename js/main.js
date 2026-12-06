@@ -35,3 +35,28 @@ const observer = new IntersectionObserver((entries) => { entries.forEach(entry =
 document.querySelectorAll('.observe').forEach(el => observer.observe(el));
 const currentPath = window.location.pathname.replace(/\/$/, '').split('/').pop() || 'index';
 document.querySelectorAll('.nav-links a, .sidebar-nav a').forEach(link => { const href = link.getAttribute('href')?.replace(/\/$/, '').split('/').pop()?.replace('.html', '') || ''; if (href === currentPath || (href === 'index' && currentPath === '')) { link.classList.add('active'); } });
+// Theme toggle: dark/light, remembered as localStorage 'crossett-theme'.
+// The <head> script applies it before paint; until the visitor picks,
+// the site follows the device setting, including live changes.
+(function () {
+  const KEY = 'crossett-theme';
+  const root = document.documentElement;
+  const btn = document.querySelector('.theme-toggle');
+  const isDark = () => root.getAttribute('data-theme') === 'dark';
+  const label = () => {
+    if (!btn) return;
+    const text = isDark() ? 'Switch to light mode' : 'Switch to dark mode';
+    btn.setAttribute('aria-label', text); btn.setAttribute('title', text);
+  };
+  const apply = (dark) => { if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme'); label(); };
+  label();
+  btn?.addEventListener('click', () => {
+    const next = !isDark();
+    apply(next);
+    try { localStorage.setItem(KEY, next ? 'dark' : 'light'); } catch (e) { /* storage blocked: still switches */ }
+  });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    let saved = null; try { saved = localStorage.getItem(KEY); } catch (err) {}
+    if (!saved) apply(e.matches);
+  });
+})();
