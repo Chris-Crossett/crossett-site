@@ -15,13 +15,13 @@
   });
   SiteChart.render(document.getElementById('phase2Chart'), {
     type: 'bar', format: 't2', categories: phase2.years, yName: 'Net debt paydown ($ trillions)', axisFormat: (v) => '$' + v.toFixed(1) + 'T',
-    aria: 'Bar chart of net debt paydown in Years 6 to 10, rising from $0.31 trillion to $0.49 trillion.',
+    aria: 'Bar chart of net debt paydown in Years 6 to 10, rising from $0.21 trillion to $0.39 trillion.',
     series: [{ name: 'Net debt paydown', data: phase2.paydown, slot: 1, labels: true }],
     table: { firstHeader: '' },
   });
   SiteChart.render(document.getElementById('debt10Chart'), {
     type: 'bar', format: 't1', categories: phase1.years.concat(phase2.years), yName: 'Ending debt ($ trillions)', axisFormat: (v) => '$' + v + 'T',
-    aria: 'Bar chart of ending debt in Years 1 to 10: $47.4 trillion in Year 1, peaking at $69.2 trillion in Year 4, falling to $67.5 trillion in Year 10.',
+    aria: 'Bar chart of ending debt in Years 1 to 10: $48.6 trillion in Year 1, peaking at $70.4 trillion in Year 4, falling to $68.8 trillion in Year 10.',
     series: [{ name: 'Ending debt', data: phase1.debt.concat(phase2.debt), slot: 1, labels: true }],
     table: { firstHeader: '' },
   });
