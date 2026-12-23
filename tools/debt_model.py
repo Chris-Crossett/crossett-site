@@ -75,7 +75,7 @@ def main():
     print(f'With $4T of asset sales: peak {max(alt.values()):.2f}; Year 10 {alt[2036]:.2f}; 2071 {alt.get(2071, 0):.2f}; '
           f'paid off {max(alt)}; break-even {OPERATING[-1] / alt[2036]:.2%}')
     base = sum(d.values()) * 0.01
-    for tax in (10, 11, 12, 15):
+    for tax in (10, 11, 12, 15, 20):
         p = plan(start, tax=tax)
         print(f'NST {tax}%: Year 1 revenue {REVENUE[0] * tax / 10:.2f}; peak {max(p.values()):.1f}; paid off {max(p)}; '
               f'interest saved {base - sum(p.values()) * 0.01:.1f}; paid off with 10% lower collections '
