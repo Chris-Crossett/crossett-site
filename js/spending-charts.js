@@ -21,11 +21,11 @@
     table: { firstHeader: '' },
   });
 
-  // Debt payoff timeline: constant annual repayment against $39T at 1%.
+  // Debt payoff timeline: constant annual repayment against $40.17T at 1%.
   function calculateDebt(annualPayment) {
     const interestRate = 0.01;
     const years = [], debts = [];
-    let debt = 39000, year = 2026; // $39T in billions (March 2026)
+    let debt = 40170, year = 2026; // $40.17T in billions (September 30, 2026)
     while (debt > 0 && year <= 2100) {
       years.push(year); debts.push(Math.max(0, debt / 1000));
       debt = debt + debt * interestRate - annualPayment; year++;
@@ -37,7 +37,7 @@
   const slider = document.getElementById('repaymentSlider');
   function spec(r, pay) {
     return { type: 'line', format: 't1', categories: r.years.map(String), yName: 'Debt ($ trillions)', axisFormat: (v) => '$' + v + 'T', yMin: 0,
-      aria: r.payoffYear ? 'Debt falls from $39 trillion to zero by ' + r.payoffYear + ' at $' + pay + ' billion a year.' : 'At $' + pay + ' billion a year the debt keeps growing through 2100.',
+      aria: r.payoffYear ? 'Debt falls from $40.2 trillion to zero by ' + r.payoffYear + ' at $' + pay + ' billion a year.' : 'At $' + pay + ' billion a year the debt keeps growing through 2100.',
       series: [{ name: 'National debt', data: r.debts.map((v) => +v.toFixed(1)), slot: 1, area: true }],
       table: { firstHeader: 'Year', rows: (c, i) => i % 5 === 0 || i === r.years.length - 1 } };
   }
