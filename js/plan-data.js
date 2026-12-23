@@ -49,7 +49,8 @@
     return out;
   }
 
-  // Same revenue/spending schedule at a 4.4% rate (Why 1%, footnote 8 model).
+  // Same revenue/spending schedule and long-run surplus growth as the plan, at a 4.4% rate
+  // (Why 1%). Matches plan(rate=0.044) in tools/debt_model.py.
   function at44(from, to) {
     const phase1Net = [-8.0175, -7.0575, -6.7375, -6.3675, +0.87]; // operating surplus + asset sales - buyout ($33.53T / 4)
     const phase2Surplus = [0.91, 0.95, 0.99, 1.03, 1.08];
@@ -59,7 +60,7 @@
     for (let i = 0; i < 5; i++) { d = d - (phase1Net[i] - r * d); debts.push(d); }
     for (let i = 0; i < 5; i++) { d = d - (phase2Surplus[i] - r * d); debts.push(d); }
     let surplus = phase2Surplus[4];
-    for (let i = 0; i < 36; i++) { surplus *= 1.035; d = d - (surplus - r * d); if (d < 0) d = 0; debts.push(d); }
+    for (let i = 0; i < 36; i++) { surplus *= 1.0393; d = d - (surplus - r * d); if (d < 0) d = 0; debts.push(d); }
     return debts.slice(from - 2026, to - 2026 + 1);
   }
 

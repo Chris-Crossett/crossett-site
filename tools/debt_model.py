@@ -59,6 +59,10 @@ def main():
         print(f'{y}  {d[y-1]:7.2f}  {d[y-1]*0.01:8.3f}  {d[y]:6.2f}')
     print('Milestones:', ', '.join(f'{y}: {d[y]:.1f}' for y in (2046, 2056, 2066, 2069, 2070, 2071) if y in d))
     print(f'Peak {max(d.values()):.2f}; paid off {max(d)}; break-even {OPERATING[-1] / d[2036]:.2%}')
+    for rate in (0.01, 0.0157, 0.02, 0.03, 0.034, 0.044):
+        p = plan(start, rate=rate)
+        top = max(p, key=p.get)
+        print(f'  at {rate:.2%}: peak {p[top]:.1f} in {top}; paid off {max(p)}')
     alt = plan(start, assets=1.0)
     print(f'With $4T of asset sales: peak {max(alt.values()):.2f}; Year 10 {alt[2036]:.2f}; 2071 {alt.get(2071, 0):.2f}; '
           f'paid off {max(alt)}; break-even {OPERATING[-1] / alt[2036]:.2%}')
