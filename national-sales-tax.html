@@ -37,7 +37,7 @@
   "url": "https://chris.crossett.net/national-sales-tax.html",
   "mainEntityOfPage": "https://chris.crossett.net/national-sales-tax.html",
   "datePublished": "2026-03-31",
-  "dateModified": "2026-12-06",
+  "dateModified": "2026-12-23",
   "author": {
     "@type": "Person",
     "name": "Chris Crossett",
@@ -111,6 +111,41 @@
 <li><strong>All groceries exempt</strong> to protect families</li>
 </ul>
 
+<h2 id="higher-rates">What if the rate were higher?</h2>
+<p><strong>The plan is 10%.</strong> These comparisons show what 11%, 12% or 15% would do. Spending stays exactly as scheduled in <a href="plan.html">The 10-Year Plan</a>, groceries stay exempt, and every extra dollar goes to the buyout and the debt.</p>
+
+<div class="table-scroll"><table>
+  <thead><tr><th>Tax rate</th><th>Debt-free</th><th>Peak debt (2030)</th><th>Tax per $1,000 of taxable spending</th><th>Year 1 revenue</th><th>Interest saved vs. 10%</th></tr></thead>
+  <tbody>
+    <tr><td><strong>10% (plan)</strong></td><td><strong>2072</strong></td><td>$70.4T</td><td>$100</td><td>$1.84T</td><td>—</td></tr>
+    <tr><td>11%</td><td>2068</td><td>$69.6T</td><td>$110</td><td>$2.02T</td><td>$3.4T</td></tr>
+    <tr><td>12%</td><td>2064</td><td>$68.9T</td><td>$120</td><td>$2.21T</td><td>$5.9T</td></tr>
+    <tr><td>15%</td><td>2055</td><td>$66.5T</td><td>$150</td><td>$2.76T</td><td>$10.8T</td></tr>
+  </tbody>
+</table></div>
+
+<div class="chart-container">
+  <div class="chart-title">National Debt by Sales Tax Rate</div>
+  <div class="chart-subtitle">Same spending and buyout; only the tax rate differs, 2026–2072</div>
+  <div class="chart tall" id="nstRateChart"></div>
+  <div class="chart-source">Starts from $40.17T on September 30, 2026. Assumes 1.0% refinanced interest and that people buy the same amount at every rate. Method: <a href="sources.html#home-10">Sources, note 10</a>.</div>
+</div>
+
+<h3>If things go less well</h3>
+<p>A higher rate may bring in less than the simple math suggests, because people buy less or work harder to avoid the tax. It also gives the plan more room if interest does not fall to 1%. Each column changes one thing and shows the year the debt reaches zero:</p>
+
+<div class="table-scroll"><table>
+  <thead><tr><th>Tax rate</th><th>As modeled</th><th>Collections 10% lower</th><th>Interest at 2%</th><th>Interest at 3%</th></tr></thead>
+  <tbody>
+    <tr><td><strong>10% (plan)</strong></td><td><strong>2072</strong></td><td>2079</td><td>2081</td><td>2095</td></tr>
+    <tr><td>11%</td><td>2068</td><td>2073</td><td>2075</td><td>2085</td></tr>
+    <tr><td>12%</td><td>2064</td><td>2068</td><td>2069</td><td>2078</td></tr>
+    <tr><td>15%</td><td>2055</td><td>2059</td><td>2059</td><td>2064</td></tr>
+  </tbody>
+</table></div>
+
+<p>The trade-off is direct: each extra point costs a household $10 more on every $1,000 of taxable spending. The first two points each bring the payoff about four years closer.</p>
+
 <p>For the full analysis — including interactive charts showing how the 10% NST replaces all six current tax categories — see the detailed tax reform proposal.</p>
 
 <div style="margin-top:var(--space-xl);"><a href="federal-taxes.html" class="contact-link">Read the Full Tax Reform Proposal →</a></div>
@@ -165,6 +200,10 @@
 <script src="js/main.js"></script>
 <!-- /@footer -->
 <!-- page-scripts -->
+<script src="vendor/echarts.min.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/plan-data.js"></script>
+<script src="js/nst-charts.js"></script>
 
 </body>
 </html>
