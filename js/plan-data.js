@@ -84,5 +84,22 @@
     debt: [70.1, 69.8, 69.5, 69.2, 68.8],
   };
 
-  window.PlanData = { planAt, statusQuoSeries, at44, years, phase1, phase2 };
+  // The plan at another sales tax rate, spending unchanged (National Sales Tax page).
+  // Matches plan(tax=...) in tools/debt_model.py. Year-end debt from 2026, ending
+  // at the payoff year's 0.
+  function atTaxRate(rate, to) {
+    const revenue = [1.84, 1.90, 1.97, 2.04, 2.11, 2.18, 2.26, 2.34, 2.42, 2.50];
+    const operating = [-0.16, 0.80, 1.12, 1.49, 0.87, 0.91, 0.95, 0.99, 1.03, 1.08];
+    const extra = rate / 10 - 1;
+    const debts = [40.17];
+    for (let n = 0; n < to - 2026 && debts[n] > 0; n++) {
+      const flow = n < 10
+        ? operating[n] + revenue[n] * extra + (n < 4 ? 0.525 - 33.53 / 4 : 0)
+        : 1.08 * Math.pow(1.0393, n - 9) + 2.50 * extra * Math.pow(1.035, n - 9);
+      debts.push(Math.max(0, debts[n] * 1.01 - flow));
+    }
+    return debts;
+  }
+
+  window.PlanData = { planAt, statusQuoSeries, at44, atTaxRate, years, phase1, phase2 };
 })();
