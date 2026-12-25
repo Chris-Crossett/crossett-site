@@ -1,14 +1,13 @@
-// 10% National Sales Tax household estimate.
+// National Sales Tax household estimate. The rate comes from the form's data-tax.
 // Rules come from the plan as published on this site:
-//  * 10% on consumer purchases; groceries (food & beverages for home) exempt
+//  * the plan's rate on consumer purchases; groceries (food & beverages for home) exempt
 //    (national-sales-tax.html, federal-taxes.html);
 //  * the plan's revenue estimate taxes all consumer spending except groceries,
-//    so this applies 10% to everything in the budget except groceries;
+//    so this applies the rate to everything in the budget except groceries;
 //  * federal income tax and payroll (Social Security & Medicare) taxes are
 //    eliminated (federal-taxes.html).
 // Nothing is pre-filled: with no input the result area stays empty.
 (function () {
-  const RATE = 0.10;
   const money = (v) => '$' + Math.round(v).toLocaleString('en-US');
 
   function parse(input) {
@@ -30,6 +29,8 @@
   }
 
   function bind(form) {
+    const RATE = Number(form.dataset.tax) / 100;
+    const PCT = form.dataset.tax + '%';
     const q = (n) => form.querySelector('[name="' + n + '"]');
     const fields = { spend: q('spend'), groceries: q('groceries'), income: q('income'), payroll: q('payroll') };
     const out = document.getElementById(form.dataset.output);
@@ -64,7 +65,7 @@
         const d = document.createElement('div'); d.className = 'mini-result';
         const s = document.createElement('strong'); s.textContent = money(r.nst) + ' / month';
         d.appendChild(s);
-        d.appendChild(document.createTextNode('estimated 10% National Sales Tax'));
+        d.appendChild(document.createTextNode('estimated ' + PCT + ' National Sales Tax'));
         if (r.incomeGiven) {
           const diff = r.now - r.nst;
           const line = document.createElement('div'); line.style.marginTop = '.4rem';
@@ -72,7 +73,7 @@
                                        : 'That is ' + money(-diff) + ' a month more than the federal income tax you entered.';
           d.appendChild(line);
         }
-        const a = document.createElement('a'); a.href = 'calculator.html'; a.textContent = 'Full calculator, with groceries and payroll taxes →';
+        const a = document.createElement('a'); a.href = 'try.html#household'; a.textContent = 'Full calculator, with groceries and payroll taxes →';
         a.style.display = 'inline-block'; a.style.marginTop = '.6rem';
         d.appendChild(a);
         out.appendChild(d); return;
@@ -84,11 +85,11 @@
         const diff = r.now - r.nst;
         hero.classList.add(diff >= 0 ? 'good' : 'bad');
         hero.textContent = (diff >= 0 ? '' : '−') + money(Math.abs(diff)) + ' / month';
-        cap.textContent = diff >= 0 ? 'less in federal tax under the 10% National Sales Tax (' + money(diff * 12) + ' a year)'
-                                    : 'more in federal tax under the 10% National Sales Tax (' + money(-diff * 12) + ' a year)';
+        cap.textContent = diff >= 0 ? 'less in federal tax under the ' + PCT + ' National Sales Tax (' + money(diff * 12) + ' a year)'
+                                    : 'more in federal tax under the ' + PCT + ' National Sales Tax (' + money(-diff * 12) + ' a year)';
       } else {
         hero.textContent = money(r.nst) + ' / month';
-        cap.textContent = 'estimated 10% National Sales Tax. Add the federal income tax you pay now to compare.';
+        cap.textContent = 'estimated ' + PCT + ' National Sales Tax. Add the federal income tax you pay now to compare.';
       }
       head.append(hero, cap);
       out.appendChild(head);
@@ -96,7 +97,7 @@
       const lines = [
         ['Spending that would be taxed', money(r.taxable)],
         ['Groceries (exempt)', money(r.groceries)],
-        ['Estimated National Sales Tax (10%)', money(r.nst)],
+        ['Estimated National Sales Tax (' + PCT + ')', money(r.nst)],
       ];
       if (r.incomeGiven) lines.push(['Federal income tax you pay now', money(r.income)]);
       if (r.payrollGiven) lines.push(['Social Security & Medicare tax you pay now', money(r.payroll)]);
@@ -113,7 +114,7 @@
         const bars = document.createElement('div'); bars.className = 'compare-bars';
         bars.setAttribute('role', 'img');
         bars.setAttribute('aria-label', 'Federal taxes now ' + money(r.now) + ' a month; estimated National Sales Tax ' + money(r.nst) + ' a month.');
-        [['Federal taxes now', r.now, 'now'], ['10% sales tax', r.nst, 'nst']].forEach(([name, val, cls]) => {
+        [['Federal taxes now', r.now, 'now'], [PCT + ' sales tax', r.nst, 'nst']].forEach(([name, val, cls]) => {
           const row = document.createElement('div'); row.className = 'compare-bar';
           const l = document.createElement('span'); l.textContent = name;
           const track = document.createElement('div'); track.className = 'compare-track';

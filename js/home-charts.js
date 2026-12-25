@@ -1,19 +1,15 @@
-// Home: the two paths for the national debt, 2026–2072.
+// Home: today's course against the plan's headline case.
 (function () {
-  const P = window.PlanData;
-  const ys = P.years(2026, 2072);
-  const plan = ys.map((y) => +P.planAt(y).toFixed(1));
-  const sq = P.statusQuoSeries(2026, 2072).map((v) => +v.toFixed(1));
-  const keyYears = [2026, 2030, 2036, 2046, 2056, 2066, 2072];
-  SiteChart.render(document.getElementById('debtChoiceChart'), {
-    type: 'line', format: 't1', categories: ys.map(String), yName: 'National debt ($ trillions)',
-    axisFormat: (v) => '$' + v + 'T', rightPad: 70,
-    aria: 'Line chart of national debt from 2026 to 2072. Under the CBO status quo it rises to $' + sq[sq.length - 1] + ' trillion by 2072. Under the plan it peaks at $70.4 trillion in 2030 and reaches zero in 2072.',
+  const M = window.PlanModel, el = document.getElementById('choiceChart'), rows = M.run({ tax: +el.dataset.tax, rate: +el.dataset.rate }), end = M.payoff(rows) || 2072, plan = M.debts(rows);
+  const years = []; for (let y = 2026; y <= end; y++) years.push(y);
+  const round = (v) => +v.toFixed(1);
+  SiteChart.render(el, {
+    type: 'line', format: 't1', categories: years.map(String), yName: '$ trillions', axisFormat: (v) => '$' + v + 'T', rightPad: 70,
+    aria: 'Line chart of national debt. On the current course it keeps rising; under the plan it reaches zero in ' + end + '.',
     series: [
-      { name: 'The 10% NST plan', data: plan, slot: 1, area: true,
-        marks: [{ x: '2030', y: 70.4, label: 'Peak $70.4T (2030)' }, { x: '2072', y: 0, label: 'Debt-free 2072' }] },
-      { name: 'Status quo (CBO baseline)', data: sq, slot: 2, dashed: true, endLabel: (p) => '$' + Math.round(p.value) + 'T' },
+      { name: 'The plan', data: years.map((y) => round(plan[y] || 0)), slot: 1, area: true, marks: [{ x: String(end), y: 0, label: 'Debt-free ' + end }] },
+      { name: 'Today’s course (CBO)', data: years.map((y) => round(M.statusQuo(y))), slot: 2, dashed: true, endLabel: (p) => '$' + Math.round(p.value) + 'T' },
     ],
-    table: { firstHeader: 'Year', rows: (c) => keyYears.includes(Number(c)) },
+    table: { firstHeader: 'Year', rows: (c) => [2026, 2030, 2036, 2046, 2056, 2066, end].includes(Number(c)) },
   });
 })();
