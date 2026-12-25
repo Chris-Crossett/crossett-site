@@ -78,6 +78,31 @@ def capped(start=START, rate=0.01, collected=1.0, ceiling=13, cushion=1.0, overr
     return out, rates
 
 
+def smaller(level, start=START, rate=0.01, growth_of_extra=0.0):
+    """A Smaller Government page: spend `level` $T a year on everything but
+    Social Security, Medicare, Medicaid, interest and defense.
+
+    The plan's schedule is $0.70T, $0.50T, $0.35T in Years 1-3, then $0.20T.
+    Only spending above that schedule is added. After Year 10 the addition is
+    held flat unless growth_of_extra is set.
+    """
+    schedule = [0.70, 0.50, 0.35, 0.20]
+    debt, year, out, surplus = start, 2026, {2026: start}, OPERATING[-1]
+    base = flows(0.525)
+    while debt > 0 and year < 2300:
+        year += 1
+        i = year - 2027
+        extra = max(0.0, level - schedule[min(i, 3)]) * (1 + growth_of_extra) ** max(0, year - 2036)
+        if i < 10:
+            flow = base[i] - extra
+        else:
+            surplus *= 1 + LONG_RUN_GROWTH
+            flow = surplus - extra
+        debt = max(0.0, debt + rate * debt - flow)
+        out[year] = debt
+    return out
+
+
 def adaptive(start=START):
     """Sources, Why 1% note 8: 4.4%, surplus = 4% of GDP - $150B after Year 5."""
     debt, year, out = start, 2026, {2026: start}
@@ -129,6 +154,11 @@ def main():
         print(f'  spending ${over}T a year over the cap from Year 11: paid off {max(capped(start, overrun=over, trigger=False)[0])}')
     for g in (0.035, 0.045):
         print(f'  surplus growth {g:.1%} after Year 10: paid off {max(capped(start, growth=g, trigger=False)[0])}')
+    print('A Smaller Government (everything else, $T a year):')
+    for level in (0.20, 0.625, 0.90):
+        p = smaller(level, start)
+        print(f'  ${level}T: paid off {max(p)}; peak {max(p.values()):.1f}; extra grows 3.5%: '
+              f'{max(smaller(level, start, growth_of_extra=0.035))}; at 2% interest {max(smaller(level, start, rate=0.02))}')
     a = adaptive(start)
     peak = max(a, key=a.get)
     print('Adaptive at 4.4%:', ', '.join(f'{y}: {a[y]:.0f}' for y in (2031, 2036, 2046, 2056, 2070, 2102, 2112, 2117, 2119) if y in a),
