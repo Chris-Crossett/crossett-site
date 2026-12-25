@@ -386,9 +386,7 @@ details.disclosure[open] > summary { margin-bottom: .75rem; }
 }
 .source-list a, .footnotes a { overflow-wrap: anywhere; }
 
-/* try-it levers and signup */
-.calc-form select, .signup-form input { width: 100%; font: 500 1rem/1.2 var(--font-sans); color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: .7rem .8rem; }
+/* try-it levers */
+.calc-form select { width: 100%; font: 500 1rem/1.2 var(--font-sans); color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: .7rem .8rem; }
 .calc-form input[type="checkbox"] { accent-color: var(--accent); margin-right: .4rem; }
 .calc-form .field label { font-weight: 600; }
-.signup-form { display: flex; flex-wrap: wrap; gap: .75rem; }
-.signup-form input { flex: 1 1 16rem; width: auto; }
