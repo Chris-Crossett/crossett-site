@@ -27,8 +27,6 @@ python3 tools/check_model.py       # js/model.js must match tools/rebuilt_model.
 The headline rate is `HEADLINE` in `tools/rebuilt_model.py` ('today', 'low' or 'ten'); re-run the first three after changing it.
 The smaller-government and founders pages quote payoff years in their text and need a hand edit too.
 
-Visitor counts and email signup switch on when `js/site-config.js` is filled in.
-
 ---
 
 ## Workflow: Edit with Claude Code → Push to GitHub → Live on GitHub Pages

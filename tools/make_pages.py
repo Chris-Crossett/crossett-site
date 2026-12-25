@@ -36,9 +36,6 @@ def table(head, rows):
             + ''.join(tr(r) for r in rows) + '</tbody></table></div>')
 
 
-SIGNUP = ('<div data-signup><p>For email updates, <a href="mailto:chris@crossett.net?subject=Add%20me%20to%20updates">'
-          'write to Chris</a> with “updates” in the subject.</p></div>')
-
 RATE_CASE = ('at today’s average interest rate of 3.4%' if m.HEADLINE == 'today'
              else 'if the average interest rate falls to 1%')
 OTHER = (f'If interest fell to 1%, about {NEED_LOW:.0f}% would be enough.' if m.HEADLINE == 'today'
@@ -291,8 +288,7 @@ act = head('Take action', 'Ask for a plan', 'A new Congress meets in January 202
 <p><a href="plan-summary.pdf">Two-page brief (PDF)</a> · <a href="mailto:?subject=A%20plan%20to%20pay%20off%20the%20national%20debt&amp;body=https%3A%2F%2Fchris.crossett.net%2F">Send by email</a></p>
 <h2 id="challenge">3. Try to break it</h2>
 <p>If a figure or assumption is wrong, <a href="mailto:chris@crossett.net?subject=A%20problem%20with%20the%20numbers">tell Chris</a>. Errors get fixed and noted. The <a href="plan-model.xlsx">spreadsheet</a> shows every step.</p>
-<h2 id="contact">4. Stay in touch</h2>
-{SIGNUP}
+<h2 id="contact">4. Get in touch</h2>
 <p><a href="mailto:chris@crossett.net">chris@crossett.net</a> · <a href="about.html">About Chris</a></p>''')
 page('act.html', 'Take Action on the National Debt', 'Write to Congress, share the brief, and test the numbers.', act)
 
@@ -354,7 +350,6 @@ links = lambda pairs: ''.join(f'          <li><a href="{h}">{t}</a></li>\n' for 
     </div>
   </div>
 </footer>
-<script src="js/site-config.js"></script>
 <script src="js/main.js"></script>
 ''', encoding='utf-8')
 
