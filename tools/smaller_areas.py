@@ -165,6 +165,8 @@ def check():
 
 def page(i, a, base):
     title = f"{a['name']} — A Smaller Government"
+    if len(title) > 60:  # search results cut titles off at about 60 characters
+        title = a['name']
     head = base
     head = head.replace('A Smaller Government — Three Ways to Cut the Rest', title)
     head = head.replace('A Smaller Government: Three Ways to Cut the Rest', title)
