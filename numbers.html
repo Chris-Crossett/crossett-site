@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- @head -->
+<meta charset="UTF-8"><script>/* Theme before first paint: saved choice, else dark. */(function(){try{var s=localStorage.getItem('crossett-theme');var d=s?s==='dark':true;if(d)document.documentElement.setAttribute('data-theme','dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c1117">
+<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-serif-4-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+<!-- /@head -->
+<title>The Numbers: Tax Base, Rate and Schedule</title>
+<meta name="description" content="The taxable base line by line, the sales tax rate needed at each interest rate, the schedule, and a spreadsheet.">
+<meta name="author" content="Chris Crossett">
+<meta property="og:site_name" content="Chris Crossett">
+<meta property="og:title" content="The Numbers: Tax Base, Rate and Schedule">
+<meta property="og:description" content="The taxable base line by line, the sales tax rate needed at each interest rate, the schedule, and a spreadsheet.">
+<meta property="og:url" content="https://chris.crossett.net/numbers.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://chris.crossett.net/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://chris.crossett.net/og-image.png">
+<link rel="canonical" href="https://chris.crossett.net/numbers.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "The Numbers: Tax Base, Rate and Schedule", "description": "The taxable base line by line, the sales tax rate needed at each interest rate, the schedule, and a spreadsheet.", "url": "https://chris.crossett.net/numbers.html", "dateModified": "2026-12-25", "author": {"@type": "Person", "name": "Chris Crossett"}}</script>
+</head>
+<body>
+<!-- @header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="index.html" class="brand">Chris <span>Crossett</span></a>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">The problem</a></li>
+        <li><a href="plan.html">The plan</a></li>
+        <li><a href="numbers.html">The numbers</a></li>
+        <li><a href="try.html">Try it</a></li>
+        <li><a href="act.html" class="nav-cta">Take action</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <button type="button" class="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
+      <svg class="icon-to-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" stroke-linejoin="round"/></svg>
+      <svg class="icon-to-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<!-- /@header -->
+<main id="main">
+<header class="page-head"><div class="wrap narrow"><p class="eyebrow">The numbers</p><h1>Check our work</h1><p class="lede">The tax base, the rate, the schedule and the weak points, with a spreadsheet you can change.</p><div class="btn-row"><a class="btn btn-primary" href="plan-model.xlsx">Download the spreadsheet</a></div></div></header><section class="article"><div class="wrap"><div class="article-content">
+<h2 id="tax-base">The tax base</h2>
+<p>The first version of this plan taxed about $18 trillion of consumer spending. That official total includes things no register collects. Rebuilt from 2025 figures, in billions of dollars (<a href="https://fred.stlouisfed.org/release/tables?eid=44183&rid=53">BEA Table 2.4.5</a>):</p>
+<div class="table-scroll"><table><thead><tr><th>Line</th><th>$ billions</th></tr></thead><tbody><tr><td>All personal consumption (line 1)</td><td>20,870</td></tr><tr><td>Rent homeowners notionally pay themselves (line 52)</td><td>-2,522</td></tr><tr><td>Rental value of farm dwellings (line 53)</td><td>-29</td></tr><tr><td>Banking services with no fee charged (line 88)</td><td>-576</td></tr><tr><td>Nonprofits’ own consumption, not sold (line 111)</td><td>-611</td></tr><tr><td>Groceries, exempt under the plan (line 26)</td><td>-1,524</td></tr><tr><td>Spending abroad by residents, less visitors’ spending here (lines 109, 110)</td><td>-40</td></tr><tr><td><strong>Taxable base</strong></td><td><strong>15,568</strong></td></tr><tr><td>Less 15% not paid (85% compliance)</td><td>-2,335</td></tr><tr><td><strong>Base that pays</strong></td><td><strong>13,233</strong></td></tr></tbody></table></div>
+<p>That is 74% of the revenue first assumed at any rate. At 10%, even with 1% interest, debt would not be gone until 2094. Compliance is set at the <a href="https://irs.gov/newsroom/irs-releases-2022-tax-gap-projections-voluntary-compliance-rate-among-taxpayers-remains-steady">IRS voluntary rate for 2022</a>, which measures today’s taxes, not a new sales tax.</p>
+
+<h2 id="rate">The rate needed to be debt-free by 2072</h2>
+<div class="table-scroll"><table><thead><tr><th>Case</th><th>Interest 1%</th><th>2%</th><th>3.4% (today)</th><th>4.4% (CBO)</th></tr></thead><tbody><tr><td>As estimated (85% paid)</td><td>13.7%</td><td>15.7%</td><td>18.5%</td><td>20.6%</td></tr><tr><td>Worse evasion (75% paid)</td><td>15.5%</td><td>17.8%</td><td>21.0%</td><td>23.3%</td></tr><tr><td>Health care Medicare and Medicaid pay for drops out of the base</td><td>16.0%</td><td>18.3%</td><td>21.5%</td><td>23.9%</td></tr><tr><td>Earned veterans’ and federal retirement benefits also paid</td><td>15.0%</td><td>17.1%</td><td>20.0%</td><td>22.1%</td></tr></tbody></table></div>
+
+<h2 id="schedule">The first ten years</h2>
+<p>A 19% tax at today’s average interest rate of 3.4%. $ trillions; Year 1 is fiscal 2027. Debt opens at $73.7 trillion: $40.17 trillion owed at September 30, 2026, plus $33.5 trillion of contributor bonds.</p>
+<div class="table-scroll"><table><thead><tr><th>Year</th><th>Tax revenue</th><th>Spending</th><th>Interest</th><th>Bonds paid out</th><th>Asset sales</th><th>Debt</th></tr></thead><tbody><tr><td>2027</td><td>2.57</td><td>2.00</td><td>2.20</td><td>0.60</td><td>0.53</td><td>74.8</td></tr><tr><td>2028</td><td>2.65</td><td>1.10</td><td>2.24</td><td>1.82</td><td>0.53</td><td>75.0</td></tr><tr><td>2029</td><td>2.75</td><td>0.85</td><td>2.25</td><td>1.86</td><td>0.53</td><td>74.8</td></tr><tr><td>2030</td><td>2.85</td><td>0.55</td><td>2.26</td><td>1.91</td><td>0.53</td><td>74.2</td></tr><tr><td>2031</td><td>2.95</td><td>1.24</td><td>2.25</td><td>1.96</td><td>0.00</td><td>74.8</td></tr><tr><td>2032</td><td>3.05</td><td>1.27</td><td>2.28</td><td>1.94</td><td>0.00</td><td>75.3</td></tr><tr><td>2033</td><td>3.16</td><td>1.31</td><td>2.31</td><td>1.99</td><td>0.00</td><td>75.7</td></tr><tr><td>2034</td><td>3.27</td><td>1.35</td><td>2.33</td><td>2.04</td><td>0.00</td><td>76.1</td></tr><tr><td>2035</td><td>3.38</td><td>1.39</td><td>2.36</td><td>2.09</td><td>0.00</td><td>76.5</td></tr><tr><td>2036</td><td>3.49</td><td>1.42</td><td>2.38</td><td>2.14</td><td>0.00</td><td>76.8</td></tr></tbody></table></div>
+<p>Bonds paid out are borrowing that replaces borrowing, so they do not change the total.</p>
+<h3>Later years</h3>
+<div class="table-scroll"><table><thead><tr><th>Year</th><th>Debt</th></tr></thead><tbody><tr><td>2046</td><td>$75.8T</td></tr><tr><td>2056</td><td>$62.2T</td></tr><tr><td>2066</td><td>$25.2T</td></tr><tr><td>2071</td><td>$0.0T</td></tr></tbody></table></div>
+
+<h2 id="interest">Interest rates</h2>
+<p>The first version needed the whole debt refinanced at 1%. The average rate today is about 3.4%, and nothing in the plan can set it. The plan now works at 3.4% by charging a higher tax. Contributor bonds grow at 2.5%, or the market rate if that is lower. Lower rates are upside, not a requirement. The arguments for and against rates near 1%, including Japan and the Federal Reserve’s independence, are weaker than the plan should rest on.</p>
+
+<h2 id="limits">What could break this</h2>
+<ul>
+<li><strong>The cuts.</strong> Defense falls more than 60% by Year 4 and most other programs end. Without them the rate is far higher.</li>
+<li><strong>Behavior.</strong> People may buy less or avoid more as the rate rises. The model does not estimate this.</li>
+<li><strong>Who pays.</strong> No estimate by income group, and no rebate.</li>
+<li><strong>Health care.</strong> The base counts care now paid by Medicare and Medicaid as if households keep buying it.</li>
+<li><strong>Growth.</strong> Surpluses must grow 3.93% a year after Year 10, for decades, through recessions.</li>
+<li><strong>Transition.</strong> Price effects of switching taxes and state administration are not modeled.</li>
+<li><strong>Bond ages.</strong> The payout schedule uses five-year birth groups from our <a href="https://github.com/Chris-Crossett/crossett-site/tree/main/data/ledger">ledger estimate</a>.</li>
+</ul>
+<p>Think a figure is wrong? <a href="act.html#challenge">Try to break it</a>.</p>
+<p><a href="sources.html">All sources</a> · Model code: <a href="https://github.com/Chris-Crossett/crossett-site/blob/main/tools/rebuilt_model.py">rebuilt_model.py</a></p></div></div></section>
+</main>
+<!-- @footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="index.html" class="brand">Chris <span>Crossett</span></a>
+        <p>A sourced plan to replace federal taxes with one national sales tax and retire the national debt.</p>
+      </div>
+      <div>
+        <h4>The plan</h4>
+        <ul>
+          <li><a href="index.html">The problem</a></li>
+          <li><a href="plan.html">The plan</a></li>
+          <li><a href="numbers.html">The numbers</a></li>
+          <li><a href="try.html">Try it</a></li>
+          <li><a href="act.html">Take action</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Background</h4>
+        <ul>
+          <li><a href="smaller-government.html">A smaller government</a></li>
+          <li><a href="privatization.html">Asset sales</a></li>
+          <li><a href="founders.html">The Founders on debt</a></li>
+          <li><a href="sources.html">Sources</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="other-ideas.html">Other ideas</a></li>
+          <li><a href="plan-summary.pdf">Two-page brief (PDF)</a></li>
+          <li><a href="plan-model.xlsx">Spreadsheet</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Chris Crossett</span>
+      <span>See <a href="sources.html">Sources</a>.</span>
+    </div>
+  </div>
+</footer>
+<script src="js/site-config.js"></script>
+<script src="js/main.js"></script>
+<!-- /@footer -->
+</body>
+</html>

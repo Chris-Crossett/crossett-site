@@ -14,30 +14,22 @@ npm run dev
 
 ## Site Structure
 
+Five main pages: `index.html` (the problem), `plan.html`, `numbers.html`, `try.html`, `act.html`.
+They are generated: edit `tools/make_pages.py`, not the HTML.
+
+```bash
+python3 tools/make_pages.py        # pages, header, footer, redirects, sitemap
+python3 tools/make_assets.py       # two-page brief (PDF) and share image; needs Node + Playwright
+python3 tools/make_spreadsheet.py  # plan-model.xlsx; needs openpyxl
+python3 tools/check_model.py       # js/model.js must match tools/rebuilt_model.py
 ```
-crossett-site/
-├── index.html                 # Homepage
-├── federal-reform.html        # Federal Reform Overview
-├── federal-taxes.html         # Individual Federal Income Tax
-├── national-sales-tax.html    # National Sales Tax
-├── federal-spending.html      # Federal Government Spending
-├── non-financial-changes.html # Non-Financial Reforms
-├── privatization.html         # Privatization
-├── about.html                 # About Me
-├── contact.html               # Contact
-├── css/
-│   └── style.css              # Complete stylesheet
-├── js/
-│   └── main.js                # Navigation & animations
-├── .vscode/
-│   ├── settings.json          # Editor settings
-│   └── extensions.json        # Recommended extensions
-├── CNAME                      # GitHub Pages custom domain
-├── .nojekyll                  # Bypass Jekyll processing
-├── .gitignore
-├── package.json
-└── README.md
-```
+
+The headline rate is `HEADLINE` in `tools/rebuilt_model.py` ('today', 'low' or 'ten'); re-run the first three after changing it.
+The smaller-government and founders pages quote payoff years in their text and need a hand edit too.
+
+Visitor counts and email signup switch on when `js/site-config.js` is filled in.
+
+---
 
 ## Workflow: Edit with Claude Code → Push to GitHub → Live on GitHub Pages
 
