@@ -78,7 +78,7 @@ def page(name, title, desc, body, scripts=(), og='og-image.png'):
 </main>
 <!-- @footer -->
 <!-- /@footer -->
-''' + ''.join(f'<script src="{s}"></script>\n' for s in scripts) + '</body>\n</html>\n'
+''' + ''.join(f'<script src="{s}" defer></script>\n' for s in scripts) + '</body>\n</html>\n'
     (ROOT / name).write_text(html, encoding='utf-8')
 
 
@@ -128,7 +128,7 @@ index = f'''<header class="page-head home-hero"><div class="wrap">
 <a class="card" href="act.html"><h3>Take action</h3><p>Ask your members of Congress for a plan.</p><span class="card-link">Act</span></a>
 </div>
 </div></section>'''
-page('index.html', 'The $40 Trillion Problem, and a Plan to Pay It Off',
+page('index.html', 'National Debt: A Sales Tax Plan to Pay Off $40 Trillion',
      f'Federal debt passed $40 trillion. A plan to replace federal taxes with one {TAX}% sales tax and be debt-free by {YEAR}.',
      index, CHART_SCRIPTS + ('js/home-charts.js',))
 
@@ -330,17 +330,17 @@ links = lambda pairs: ''.join(f'          <li><a href="{h}">{t}</a></li>\n' for 
         <p>A sourced plan to replace federal taxes with one national sales tax and retire the national debt.</p>
       </div>
       <div>
-        <h4>The plan</h4>
+        <h2>The plan</h2>
         <ul>
 {links(NAV + [('act.html', 'Take action')])}        </ul>
       </div>
       <div>
-        <h4>Background</h4>
+        <h2>Background</h2>
         <ul>
 {links([('smaller-government.html', 'A smaller government'), ('privatization.html', 'Asset sales'), ('founders.html', 'The Founders on debt'), ('sources.html', 'Sources')])}        </ul>
       </div>
       <div>
-        <h4>More</h4>
+        <h2>More</h2>
         <ul>
 {links([('about.html', 'About'), ('other-ideas.html', 'Other ideas'), ('plan-summary.pdf', 'Two-page brief (PDF)'), ('plan-model.xlsx', 'Spreadsheet')])}        </ul>
       </div>
@@ -357,6 +357,6 @@ links = lambda pairs: ''.join(f'          <li><a href="{h}">{t}</a></li>\n' for 
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>https://chris.crossett.net/{p}</loc><lastmod>2026-12-25</lastmod></url>\n' for p in
               ['', 'plan.html', 'numbers.html', 'try.html', 'act.html', 'about.html', 'founders.html', 'sources.html', 'privatization.html',
-               'plan-summary.pdf'] + sorted(f.name for f in ROOT.glob('smaller-*.html')))
+               'other-ideas.html', 'plan-summary.pdf'] + sorted(f.name for f in ROOT.glob('smaller-*.html')))
     + '</urlset>\n', encoding='utf-8')
 subprocess.run([sys.executable, '-B', str(ROOT / 'tools/build.py')], check=True)

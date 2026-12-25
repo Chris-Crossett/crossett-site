@@ -1,4 +1,5 @@
-// chris.crossett.net — chart helper on Apache ECharts (vendor/echarts.min.js).
+// chris.crossett.net — chart helper on Apache ECharts (vendor/echarts.min.js,
+// a trimmed build: see tools/echarts_entry.js before using a new chart type).
 //
 // Every chart on the site goes through SiteChart.render(el, spec):
 //  * colours come from CSS custom properties (css/style.css), so a chart
