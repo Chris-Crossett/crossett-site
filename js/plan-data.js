@@ -101,5 +101,28 @@
     return debts;
   }
 
-  window.PlanData = { planAt, statusQuoSeries, at44, atTaxRate, years, phase1, phase2 };
+  // The plan with the automatic trigger (Another Option page). Matches
+  // capped() in tools/debt_model.py. trigger=false leaves the tax at 10%.
+  function capped(interest, trigger, to) {
+    const revenue = [1.84, 1.90, 1.97, 2.04, 2.11, 2.18, 2.26, 2.34, 2.42, 2.50];
+    const schedule = atTaxRate(10, 2072);
+    const debts = [40.17];
+    let points = 0, behind = 0;
+    for (let n = 0; n < to - 2026 && debts[n] > 0; n++) {
+      // At 10% and 1% interest, atTaxRate gives the plan; its flows are reused here.
+      const flow = n < 10
+        ? [-0.16, 0.80, 1.12, 1.49, 0.87, 0.91, 0.95, 0.99, 1.03, 1.08][n] + (n < 4 ? 0.525 - 33.53 / 4 : 0)
+        : 1.08 * Math.pow(1.0393, n - 9);
+      const rev = n < 10 ? revenue[n] : 2.50 * Math.pow(1.035, n - 9);
+      const d = Math.max(0, debts[n] * (1 + interest) - flow - (points / 10) * rev);
+      debts.push(d);
+      const gap = d - (schedule[n + 1] || 0);
+      if (trigger && gap > Math.max(behind, 0) + 1e-6) points = Math.min(3, points + 1);
+      else if (gap < -1) points = Math.max(0, points - 1);
+      behind = gap;
+    }
+    return debts;
+  }
+
+  window.PlanData = { planAt, statusQuoSeries, at44, atTaxRate, capped, years, phase1, phase2 };
 })();

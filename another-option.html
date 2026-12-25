@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- @head -->
+<meta charset="UTF-8"><script>/* Theme before first paint: saved choice, else dark. */(function(){try{var s=localStorage.getItem('crossett-theme');var d=s?s==='dark':true;if(d)document.documentElement.setAttribute('data-theme','dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c1117">
+<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-serif-4-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+<!-- /@head -->
+<title>Another Option — A Spending Cap and an Automatic Trigger</title>
+<meta name="description" content="Keep the 10% National Sales Tax, add a hard spending cap and an automatic trigger, and compare the other ways to deal with the national debt.">
+<meta name="author" content="Chris Crossett">
+<meta property="og:site_name" content="Chris Crossett">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Another Option: A Spending Cap and an Automatic Trigger">
+<meta property="og:description" content="Keep the 10% National Sales Tax, add a hard spending cap and an automatic trigger, and compare the other ways to deal with the national debt.">
+<meta property="og:url" content="https://chris.crossett.net/another-option.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://chris.crossett.net/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="$40 Trillion → Zero by 2072. A 10% National Sales Tax. One generation.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Another Option: A Spending Cap and an Automatic Trigger">
+<meta name="twitter:description" content="Keep the 10% National Sales Tax, add a hard spending cap and an automatic trigger, and compare the other ways to deal with the national debt.">
+<meta name="twitter:image" content="https://chris.crossett.net/og-image.png">
+<meta name="twitter:image:alt" content="$40 Trillion → Zero by 2072. A 10% National Sales Tax. One generation.">
+<link rel="canonical" href="https://chris.crossett.net/another-option.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Another Option — A Spending Cap and an Automatic Trigger",
+  "description": "Keep the 10% National Sales Tax, add a hard spending cap and an automatic trigger, and compare the other ways to deal with the national debt.",
+  "url": "https://chris.crossett.net/another-option.html",
+  "mainEntityOfPage": "https://chris.crossett.net/another-option.html",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "author": {
+    "@type": "Person",
+    "name": "Chris Crossett",
+    "url": "https://chris.crossett.net/about.html"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Chris Crossett",
+    "url": "https://chris.crossett.net/about.html"
+  },
+  "image": "https://chris.crossett.net/og-image.png"
+}
+</script>
+</head>
+<body>
+<!-- @header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="index.html" class="brand">Chris <span>Crossett</span></a>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li class="has-menu"><button type="button" aria-expanded="false" aria-haspopup="true">The Plan</button>
+          <ul class="menu">
+            <li><a href="federal-reform.html">Overview<small>The three steps in one page</small></a></li>
+            <li><a href="plan.html">The 10-Year Plan<small>Year-by-year buyout and paydown</small></a></li>
+            <li><a href="federal-taxes.html">Federal Tax Reform<small>Six taxes replaced by one</small></a></li>
+            <li><a href="national-sales-tax.html">National Sales Tax<small>10% on consumption, groceries exempt</small></a></li>
+            <li><a href="federal-spending.html">Federal Spending<small>Budget allocation and debt payoff</small></a></li>
+            <li><a href="privatization.html">Privatization<small>What is actually for sale</small></a></li>
+            <li><a href="non-financial-changes.html">Non-Financial Reforms<small>Term limits, consolidation</small></a></li>
+            <li><a href="why-1-percent.html">Why 1% Interest Is Achievable<small>The case and the objections</small></a></li>
+            <li><a href="another-option.html">Another Option<small>Spending cap and automatic trigger</small></a></li>
+          </ul>
+        </li>
+        <li><a href="founders.html">Founders</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="sources.html">Sources</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="calculator.html" class="nav-cta">Tax Calculator</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <button type="button" class="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
+      <svg class="icon-to-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" stroke-linejoin="round"/></svg>
+      <svg class="icon-to-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<!-- /@header -->
+<main id="main">
+<header class="page-head">
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="federal-reform.html">The Plan</a> <span aria-hidden="true">›</span> Another Option</nav>
+    <p class="eyebrow">Paying Off the Debt</p>
+    <h1>Another Option</h1>
+    <p class="lede">Keep the 10% tax. Add a hard cap on spending and an automatic trigger for the years when things go worse than planned.</p>
+  </div>
+</header>
+<section class="article"><div class="wrap"><div class="article-content">
+<p><a href="plan.html">The 10-Year Plan</a> retires the debt by 2072 if the tax brings in what is scheduled, interest is 1% and no later Congress spends the surplus. This option is an addition to that plan for when one of those turns out wrong. It does not change the plan’s figures.</p>
+
+<h2 id="cap">1. A hard spending cap</h2>
+<div class="concept-block"><div class="label">The Rule</div><div class="value">Spending other than interest may not exceed the amounts in the 10-Year Plan’s schedule. After Year 10, it must grow slowly enough that the annual surplus grows at least 3.93% a year.</div></div>
+<p>The cap should be written into the Constitution. A cap set by ordinary law can be raised by ordinary law: the discretionary caps in the Budget Control Act of 2011 were raised by later budget acts (<a href="sources.html#option-1">source</a>).</p>
+<p>Here is what overspending would cost. Each line assumes the extra amount is spent every year from Year 11 on, with everything else as planned:</p>
+<div class="table-scroll"><table>
+  <thead><tr><th>Spending above the cap</th><th>Debt-free</th></tr></thead>
+  <tbody>
+    <tr><td><strong>None</strong></td><td><strong>2072</strong></td></tr>
+    <tr><td>$250 billion a year</td><td>2075</td></tr>
+    <tr><td>$500 billion a year</td><td>2078</td></tr>
+    <tr><td>$1 trillion a year</td><td>2083</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="trigger">2. An automatic trigger</h2>
+<p>A cap controls spending. It cannot control how much the tax collects or what lenders charge. The trigger covers those, and no vote is needed to set it off.</p>
+<div class="concept-block"><div class="label">The Rule</div><div class="value">Each September 30, compare the actual debt with the plan’s schedule.</div>
+<ul>
+<li><strong>Behind, and falling further behind:</strong> the sales tax rises 1 point the next year, to no more than 13%.</li>
+<li><strong>Ahead by $1 trillion or more:</strong> it falls 1 point, to no less than 10%.</li>
+<li><strong>Otherwise:</strong> the rate stays where it is.</li>
+</ul></div>
+<p>All of the added revenue goes to the debt. The trigger is never a way to pay for spending above the cap.</p>
+
+<div class="table-scroll"><table>
+  <thead><tr><th>If this happens every year</th><th>Debt-free without trigger</th><th>Debt-free with trigger</th><th>Peak debt, without → with</th><th>Highest rate reached</th><th>Years above 10%</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Everything as planned</strong></td><td><strong>2072</strong></td><td><strong>2072</strong></td><td>$70.4T → $70.4T</td><td>10%</td><td>None</td></tr>
+    <tr><td>Collections 10% lower</td><td>2079</td><td>2072</td><td>$71.3T → $70.3T</td><td>12%</td><td>32 of 46</td></tr>
+    <tr><td>Interest at 2%</td><td>2081</td><td>2072</td><td>$77.6T → $71.4T</td><td>13%</td><td>32 of 46</td></tr>
+    <tr><td>2% interest and collections 10% lower</td><td>2089</td><td>2072</td><td>$85.4T → $72.9T</td><td>13%</td><td>43 of 46</td></tr>
+    <tr><td>Interest at 3%</td><td>2095</td><td>2073</td><td>$110.9T → $78.6T</td><td>13%</td><td>46 of 47</td></tr>
+    <tr><td>Interest at 3.4% (March 2026 average)</td><td>2103</td><td>2077</td><td>$145.2T → $86.2T</td><td>13%</td><td>50 of 51</td></tr>
+  </tbody>
+</table></div>
+
+<div class="chart-container">
+  <div class="chart-title">What the Trigger Does at 2% Interest</div>
+  <div class="chart-subtitle">The plan at 1%, and 2% interest with and without the trigger</div>
+  <div class="chart tall" id="triggerChart"></div>
+  <div class="chart-source">Starts from $40.17T on September 30, 2026. Interest is the stated rate every year from Year 1. Method: <a href="sources.html#option-2">Sources</a>.</div>
+</div>
+
+<h3>The catch</h3>
+<p>The trigger is a tax increase that happens on its own, and in a bad case it is not brief. Each point costs a household $10 on every $1,000 of taxable spending, so 13% means $30 more than the plan. If things go wrong early, the rate can rise during the buyout years and stay above 10% for decades. The figures also assume people buy the same amount when the rate goes up.</p>
+
+<h3>Where to set the ceiling</h3>
+<div class="table-scroll"><table>
+  <thead><tr><th>Debt-free year</th><th>No trigger</th><th>Ceiling 11%</th><th>Ceiling 12%</th><th>Ceiling 13%</th></tr></thead>
+  <tbody>
+    <tr><td>Collections 10% lower</td><td>2079</td><td>2073</td><td>2072</td><td>2072</td></tr>
+    <tr><td>Interest at 2%</td><td>2081</td><td>2075</td><td>2072</td><td>2072</td></tr>
+    <tr><td>Both</td><td>2089</td><td>2082</td><td>2076</td><td>2072</td></tr>
+    <tr><td>Interest at 3%</td><td>2095</td><td>2086</td><td>2079</td><td>2073</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="side-by-side">The other options, side by side</h2>
+<p>For scale: in fiscal 2026 the government spent $7.4 trillion, collected $5.4 trillion and ran a deficit of $1.99 trillion, on a debt of $40.17 trillion at year-end (<a href="sources.html#figures">source</a>). Paying the debt down takes more than closing that gap.</p>
+<div class="table-scroll"><table>
+  <thead><tr><th>Option</th><th>How far it goes</th><th>The catch</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Cut spending</strong></td><td>Balancing by cuts alone means cutting all spending other than interest by about 32%.</td><td>That cannot be done without large changes to Social Security, Medicare or defense.</td></tr>
+    <tr><td><strong>Raise revenue</strong></td><td>Balancing by revenue alone means collecting about 37% more. A sales tax, VAT, income, payroll or carbon tax can all raise it.</td><td>The most dependable lever, and the hardest vote. Higher rates can slow buying or work.</td></tr>
+    <tr><td><strong>Grow faster</strong></td><td>In this plan’s model, surplus growth of 4.5% a year after Year 10, not 3.93%, moves the payoff from 2072 to 2070. At 3.5% it slips to 2075.</td><td>Nobody can order it. Helpful, not something to budget on.</td></tr>
+    <tr><td><strong>Let inflation shrink it</strong></td><td>Reduces what the old debt is worth without a vote.</td><td>A hidden tax on savers. Lenders who expect it demand higher interest.</td></tr>
+    <tr><td><strong>Sell federal assets</strong></td><td>The plan already counts $2.1 trillion. Even $4 trillion lowers the Year 10 debt only from $68.8T to $66.8T.</td><td>Each asset can be sold only once.</td></tr>
+    <tr><td><strong>Revalue the gold</strong></td><td>About $0.94 trillion at $3,647 an ounce, roughly 2% of the debt (<a href="sources.html#option-3">source</a>).</td><td>One time only, and it creates new money rather than new income.</td></tr>
+    <tr><td><strong>Cancel the debt the Fed holds</strong></td><td>$4.6 trillion on paper, about 11% of the debt (<a href="sources.html#option-4">source</a>).</td><td>Mostly moves a loss from one government ledger to another, with a real risk of inflation.</td></tr>
+    <tr><td><strong>Default or restructure</strong></td><td>Could remove any amount.</td><td>Breaks faith with every lender and saver who holds Treasuries. Not a serious option.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="history">It has come down before, without being paid off</h2>
+<p>Debt held by the public was 106% of the economy in 1946 and 22% in 1974 (<a href="sources.html#option-5">source</a>). The government did not pay it off. The economy and prices grew much faster than the debt, interest rates were low and deficits were mostly restrained. So a full payoff is not the only way to win, but it is the only one that ends the interest bill.</p>
+
+<div class="concept-block"><div class="label">The Takeaway</div><div class="value">The dedicated sales tax does the paying. The cap stops the surplus from being spent. The trigger keeps the date from slipping when the world does not cooperate.</div></div>
+
+<div class="post-nav">
+  <a href="plan.html"><div class="post-nav-label">← The plan</div><div class="post-nav-title">The 10-Year Plan</div></a>
+  <a href="national-sales-tax.html#higher-rates"><div class="post-nav-label">Compare →</div><div class="post-nav-title">Higher tax rates</div></a>
+</div>
+</div></div></section>
+</main>
+<!-- @footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="index.html" class="brand">Chris <span>Crossett</span></a>
+        <p>Ideas for major societal leaps forward. A complete, sourced plan to replace federal taxes with a 10% National Sales Tax and retire the national debt.</p>
+      </div>
+      <div>
+        <h4>The Plan</h4>
+        <ul>
+          <li><a href="federal-reform.html">Overview</a></li>
+          <li><a href="plan.html">The 10-Year Plan</a></li>
+          <li><a href="federal-taxes.html">Federal Tax Reform</a></li>
+          <li><a href="national-sales-tax.html">National Sales Tax</a></li>
+          <li><a href="federal-spending.html">Federal Spending</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Deep Dives</h4>
+        <ul>
+          <li><a href="privatization.html">Privatization</a></li>
+          <li><a href="non-financial-changes.html">Non-Financial Reforms</a></li>
+          <li><a href="why-1-percent.html">Why 1% Interest</a></li>
+          <li><a href="another-option.html">Another Option</a></li>
+          <li><a href="plan-summary.pdf">One-page summary (PDF)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Tools &amp; Info</h4>
+        <ul>
+          <li><a href="calculator.html">Tax Calculator</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="sources.html">Sources</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Chris Crossett</span>
+      <span>Every figure is sourced. See <a href="sources.html">Sources</a>.</span>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+<!-- /@footer -->
+<!-- page-scripts -->
+<script src="vendor/echarts.min.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/plan-data.js"></script>
+<script src="js/option-charts.js"></script>
+
+</body>
+</html>
