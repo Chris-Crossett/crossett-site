@@ -45,6 +45,39 @@ def plan(start=START, rate=0.01, assets=0.525, growth=LONG_RUN_GROWTH, tax=10, c
     return out
 
 
+def capped(start=START, rate=0.01, collected=1.0, ceiling=13, cushion=1.0, overrun=0.0, trigger=True,
+           growth=LONG_RUN_GROWTH):
+    """Another Option page: the plan plus a hard spending cap and an automatic trigger.
+
+    Each year-end, actual debt is compared with the plan's schedule. Behind and
+    falling further behind: the tax rises 1 point, up to `ceiling`. Ahead by
+    `cushion` $T or more: it falls 1 point, down to 10. Otherwise it holds.
+    overrun: spending above the cap, $T a year from Year 11.
+    Returns (year-end debt by year, tax rate by year).
+    """
+    schedule = plan(start)
+    debt, year, points, behind = start, 2026, 0, 0.0
+    out, rates, surplus = {2026: start}, {}, OPERATING[-1]
+    while debt > 0 and year < 2300:
+        year += 1
+        i = year - 2027
+        if i < 10:
+            flow, revenue = flows(0.525)[i], REVENUE[i]
+        else:
+            surplus *= 1 + growth
+            flow, revenue = surplus - overrun, REVENUE[-1] * (1 + REVENUE_GROWTH) ** (year - 2036)
+        rates[year] = 10 + points
+        debt = max(0.0, debt + rate * debt - flow - ((10 + points) / 10 * collected - 1) * revenue)
+        out[year] = debt
+        gap = debt - schedule.get(year, 0.0)
+        if trigger and gap > max(behind, 0.0) + 1e-6:
+            points = min(ceiling - 10, points + 1)
+        elif gap < -cushion:
+            points = max(0, points - 1)
+        behind = gap
+    return out, rates
+
+
 def adaptive(start=START):
     """Sources, Why 1% note 8: 4.4%, surplus = 4% of GDP - $150B after Year 5."""
     debt, year, out = start, 2026, {2026: start}
@@ -81,6 +114,21 @@ def main():
               f'interest saved {base - sum(p.values()) * 0.01:.1f}; paid off with 10% lower collections '
               f'{max(plan(start, tax=tax, collected=0.9))}, at 2% interest {max(plan(start, rate=0.02, tax=tax))}, '
               f'at 3% {max(plan(start, rate=0.03, tax=tax))}')
+    print('Another Option (cap and trigger):')
+    cases = (('as modeled', {}), ('collections 10% lower', {'collected': 0.9}), ('2% interest', {'rate': 0.02}),
+             ('2% and 10% lower', {'rate': 0.02, 'collected': 0.9}), ('3% interest', {'rate': 0.03}),
+             ('3.4% interest', {'rate': 0.034}))
+    for name, kw in cases:
+        off, _ = capped(start, trigger=False, **kw)
+        for ceiling in (11, 12, 13):
+            on, rates = capped(start, ceiling=ceiling, **kw)
+            r = list(rates.values())
+            print(f'  {name}, ceiling {ceiling}%: paid off {max(off)} -> {max(on)}; peak {max(off.values()):.1f} -> '
+                  f'{max(on.values()):.1f}; years above 10%: {sum(v > 10 for v in r)} of {len(r)}; highest {max(r)}%')
+    for over in (0.25, 0.5, 1.0):
+        print(f'  spending ${over}T a year over the cap from Year 11: paid off {max(capped(start, overrun=over, trigger=False)[0])}')
+    for g in (0.035, 0.045):
+        print(f'  surplus growth {g:.1%} after Year 10: paid off {max(capped(start, growth=g, trigger=False)[0])}')
     a = adaptive(start)
     peak = max(a, key=a.get)
     print('Adaptive at 4.4%:', ', '.join(f'{y}: {a[y]:.0f}' for y in (2031, 2036, 2046, 2056, 2070, 2102, 2112, 2117, 2119) if y in a),
