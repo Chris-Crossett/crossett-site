@@ -23,7 +23,7 @@ def sync(text, name):
 def main():
     check = '--check' in sys.argv
     stale = []
-    pages = sorted(p for p in ROOT.glob('*.html') if p.name != '404.html')
+    pages = sorted(p for p in ROOT.glob('*.html') if p.name != '404.html' and not p.name.startswith('google'))  # google*.html: Search Console proof, served as is
     for page in pages:
         old = page.read_text(encoding='utf-8')
         if 'http-equiv="refresh"' in old:  # redirect stub for a retired page
