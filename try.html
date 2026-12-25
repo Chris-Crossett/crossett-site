@@ -53,11 +53,11 @@
 <header class="page-head"><div class="wrap narrow"><p class="eyebrow">Try it</p><h1>Balance it yourself</h1><p class="lede">Move the levers. Payoff year, debt and the rate needed update as you go.</p></div></header>
 <section class="section"><div class="wrap">
 <div class="calc">
-<form class="calc-form" id="levers" onsubmit="return false" data-tax="19" data-rate="3.4">
-<div class="field"><label for="tax">Sales tax rate: <strong id="tax-v"></strong></label><input type="range" id="tax" min="8" max="35" step="0.5" value="19"></div>
+<form class="calc-form" id="levers" onsubmit="return false" data-tax="20" data-rate="3.4">
+<div class="field"><label for="tax">Sales tax rate: <strong id="tax-v"></strong></label><input type="range" id="tax" min="8" max="35" step="0.5" value="20"></div>
 <div class="field"><label for="rate">Average interest on the debt: <strong id="rate-v"></strong></label><input type="range" id="rate" min="1" max="6" step="0.1" value="3.4"></div>
 <div class="field"><label for="level">Government beyond defense</label><select id="level">
-<option value="0.2">$200 billion (the plan)</option><option value="0.625">$625 billion: plus earned veterans’ and federal retirement</option><option value="0.9">$900 billion: a broader core</option></select></div>
+<option value="0.625">$625 billion: the plan, with earned veterans’ and federal retirement</option><option value="0.2">$200 billion: core government only</option><option value="0.9">$900 billion: a broader core</option></select></div>
 <div class="field"><label for="compliance">Share of the tax actually paid: <strong id="compliance-v"></strong></label><input type="range" id="compliance" min="65" max="100" step="1" value="85"></div>
 <div class="field"><label for="assets">Federal asset sales, $ trillions: <strong id="assets-v"></strong></label><input type="range" id="assets" min="0" max="4" step="0.1" value="2.1"></div>
 <div class="field"><label for="overrun">Spending above the cap from Year 11, $ billions a year: <strong id="overrun-v"></strong></label><input type="range" id="overrun" min="0" max="1000" step="50" value="0"></div>
@@ -75,7 +75,7 @@
 
 <h2 id="household">What would your household pay?</h2>
 <div class="calc">
-<form class="calc-form" data-calc data-output="calc-out" data-tax="19" novalidate>
+<form class="calc-form" data-calc data-output="calc-out" data-tax="20" novalidate>
 <div class="field"><label for="spend">Monthly spending, everything</label><div class="money"><input id="spend" name="spend" inputmode="decimal" autocomplete="off" placeholder="0"></div><span class="hint">Include rent. Leave out mortgage payments, savings and taxes.</span></div>
 <div class="field"><label for="groceries">Of that, groceries</label><div class="money"><input id="groceries" name="groceries" inputmode="decimal" autocomplete="off" placeholder="0"></div><span class="hint">Food and drink to eat at home. Exempt.</span></div>
 <div class="field"><label for="income">Federal income tax per month</label><div class="money"><input id="income" name="income" inputmode="decimal" autocomplete="off" placeholder="0"></div><span class="hint">From your pay stub, or last year’s Form 1040 total divided by 12.</span></div>

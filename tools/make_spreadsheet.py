@@ -22,7 +22,7 @@ def main():
         ('Sales tax rate (%)', case['tax'], 'tax'), ('Average interest on the debt', case['rate'], 'rate'),
         ('Bond growth rate, never above the market rate', m.BOND_RATE, 'bond'),
         ('Share of tax due that is paid', m.COMPLIANCE, 'comp'),
-        ('Government beyond defense, $T (0.20 plan; 0.625 with earned benefits)', 0.20, 'level'),
+        ('Government beyond defense, $T (0.625 plan; 0.20 without earned benefits)', m.PLAN_LEVEL, 'level'),
         ('Asset sales over Years 1-4, $T', 2.1, 'assets'), ('Spending above the cap from Year 11, $T', 0, 'over'),
         ('Surplus growth after Year 10', m.old.LONG_RUN_GROWTH, 'g'),
         ('Pay contributors by bond at 67 (1 yes, 0 cash in four years)', 1, 'bonds'),

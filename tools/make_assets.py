@@ -20,7 +20,7 @@ table{width:100%;border-collapse:collapse;font-size:9.4pt;font-variant-numeric:t
 .sub{color:#4a5563}.break{break-before:page}.foot{border-top:1px solid #dde2e8;margin-top:10pt;padding-top:5pt;font-size:8.4pt;color:#4a5563}'''
 
 need = ''.join('<tr><td>%s</td>%s</tr>' % (n, ''.join(f'<td>{m.rate_needed(2072, rate=r, **kw):.1f}%</td>' for r in (0.01, 0.02, 0.034, 0.044)))
-               for n, kw in (('As estimated', {}), ('Worse evasion (75% paid)', {'compliance': 0.75}), ('Earned retirement benefits also paid', {'level': 0.625})))
+               for n, kw in (('As estimated', {}), ('Worse evasion (75% paid)', {'compliance': 0.75}), ('Without earned retirement benefits', {'level': 0.2})))
 sched = ''.join(f'<tr><td>{r["year"]}</td><td>{r["revenue"]:.2f}</td><td>{r["spending"]:.2f}</td><td>{r["interest"]:.2f}</td><td>{r["debt"]:.1f}</td></tr>' for r in rows[:10])
 
 brief = f'''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Debt-free by {year}: a two-page brief</title><style>{CSS}</style></head><body>
@@ -31,7 +31,7 @@ brief = f'''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>De
 <h2>The proposal</h2>
 <ul>
 <li><b>One tax.</b> A {c["tax"]}% national sales tax, groceries exempt, replaces income, payroll, corporate, excise and estate taxes.</li>
-<li><b>A constitutional spending cap.</b> Defense at $0.35 trillion by Year 4, then 3% of GDP; all other government $0.20 trillion; Medicaid ends.</li>
+<li><b>A constitutional spending cap.</b> Defense at $0.35 trillion by Year 4, then 3% of GDP; $0.20 trillion of other government; Medicaid ends. Veterans’ compensation and federal retirement already earned (about $425 billion a year) are still paid.</li>
 <li><b>An honest ledger.</b> What people paid into Social Security and Medicare, less what they received ($33.5 trillion, estimated), becomes a bond in their name, paid into an IRA or HSA at 67. Both programs then close.</li>
 <li><b>Retire the debt.</b> $2.1 trillion of asset sales and every surplus go to it.</li>
 </ul>
@@ -51,7 +51,7 @@ brief = f'''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>De
 <li>The spending cuts are very deep, and most of the plan depends on them.</li>
 <li>A sales tax falls harder on lower incomes. There is no rebate in the plan yet.</li>
 <li>A high rate, plus state sales taxes, invites avoidance beyond what is assumed.</li>
-<li>$0.20 trillion does not cover veterans’ compensation and federal retirement (about $425 billion a year).</li>
+<li>Earned benefits are held flat after Year 10. If they grow, the rate rises.</li>
 <li>Surpluses must grow for decades, through recessions.</li>
 </ul>
 <h2>What we ask</h2>

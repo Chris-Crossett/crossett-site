@@ -17,7 +17,7 @@
   }
 
   function run(o = {}) {
-    const { tax = 19, rate = 0.034, level = 0.20, bonds = true, compliance = COMPLIANCE, govHealth = true,
+    const { tax = 20, rate = 0.034, level = 0.625, bonds = true, compliance = COMPLIANCE, govHealth = true,
       assets = 2.1, overrun = 0, extraGrowth = 0, ceiling = null, reference = null, growth = 0.0393 } = o;
     const share = (BASE - (govHealth ? 0 : GOV_HEALTH)) / OLD_BASE * compliance;
     let market = START, bond = bonds ? BUYOUT : 0, surplus = OPERATING[9], year = 2026, points = 0, behind = 0;
