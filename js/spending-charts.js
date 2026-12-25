@@ -4,8 +4,8 @@
     type: 'hbar', format: 'b', rightPad: 64,
     categories: ['Social Security', 'Net Interest', 'Medicare', 'National Defense', 'All Other (incl. Medicaid, income security, veterans)'],
     axisFormat: (v) => '$' + v.toLocaleString('en-US') + 'B',
-    aria: 'Bar chart of FY2026 federal outlays, totalling $7,396 billion: Social Security $1,654 billion, net interest $1,143 billion, Medicare $1,069 billion, national defense $939 billion, all other $2,591 billion.',
-    series: [{ name: 'FY2026 outlays', data: [1654, 1143, 1069, 939, 2591], slot: 1, labels: true }],
+    aria: 'Bar chart of FY2026 federal outlays, totalling $7,396 billion: Social Security $1,654 billion, net interest $1,143 billion, Medicare $1,069 billion, national defense $917 billion, all other $2,613 billion.',
+    series: [{ name: 'FY2026 outlays', data: [1654, 1143, 1069, 917, 2613], slot: 1, labels: true }],
     table: { firstHeader: 'Category' },
   });
   SiteChart.render(document.getElementById('allocationDonut'), {
