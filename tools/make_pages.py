@@ -152,7 +152,7 @@ plan = head('The plan', f'Debt-free by <em>{YEAR}</em>',
 <p>Income, payroll, corporate, excise, and estate and gift taxes are repealed. A {TAX}% tax on purchases replaces them, collected at the register. Groceries are exempt. No one files a federal return.</p>
 <h3>2. A hard cap on spending</h3>
 <p>Spending follows a schedule written into the Constitution. Defense falls from $0.92 trillion to $0.35 trillion by Year 4, then holds at 3% of GDP. All other government falls to $0.20 trillion. Medicaid ends. These are the hardest cuts in the plan; <a href="smaller-government.html">what a smaller government looks like, area by area</a>.</p>
-<p>That $0.20 trillion does not cover veterans’ compensation or federal and military retirement, about $425 billion a year. Paying them moves the debt-free year to about {m.payoff(m.run(level=0.625, **CASE))}.</p>
+<p>On top of that, the plan keeps paying what has already been earned: veterans’ compensation and federal and military retirement, about $425 billion a year. In all, government beyond defense comes to $625 billion from Year 2.</p>
 <h3>3. An honest ledger for Social Security and Medicare</h3>
 <p>Each person’s contributions, less benefits received, are credited to them as a federal bond, $33.5 trillion in all. The bond grows with inflation and is paid into an IRA or Health Savings Account at 67. People already 67 are paid over ten years. Both programs and their payroll taxes then close. No year needs more than about ${max(r["redeemed"] for r in ROWS):.1f} trillion of redemptions; paying it all in four years, as first proposed, needed $8.4 trillion a year. Chile used “recognition bonds” of this kind when it reformed its pensions in 1981.</p>
 <h3>4. Retire the debt</h3>
@@ -181,7 +181,7 @@ base_rows = [(n, f'{v:,.0f}') for n, v in m.BASE_LINES] + [('<strong>Taxable bas
 need_rows = []
 for label, kw in (('As estimated (85% paid)', {}), ('Worse evasion (75% paid)', {'compliance': 0.75}),
                   ('Health care Medicare and Medicaid pay for drops out of the base', {'gov_health': False}),
-                  ('Earned veterans’ and federal retirement benefits also paid', {'level': 0.625})):
+                  ('If earned veterans’ and federal retirement benefits were not paid', {'level': 0.2})):
     need_rows.append([label] + [f'{m.rate_needed(2072, rate=r, **kw):.1f}%' for r in (0.01, 0.02, 0.034, 0.044)])
 sched_years = [r for r in ROWS if r['year'] <= 2036]
 sched = [(r['year'], f'{r["revenue"]:.2f}', f'{r["spending"]:.2f}', f'{r["interest"]:.2f}', f'{r["redeemed"]:.2f}',
@@ -211,6 +211,7 @@ numbers = head('The numbers', 'Check our work',
 <h2 id="limits">What could break this</h2>
 <ul>
 <li><strong>The cuts.</strong> Defense falls more than 60% by Year 4 and most other programs end. Without them the rate is far higher.</li>
+<li><strong>Earned benefits.</strong> About $425 billion a year, held flat after Year 10. If it grew 3.5% a year instead, the rate needed at 3.4% would be {m.rate_needed(2072, rate=0.034, extra_growth=0.035):.1f}%.</li>
 <li><strong>Behavior.</strong> People may buy less or avoid more as the rate rises. The model does not estimate this.</li>
 <li><strong>Who pays.</strong> No estimate by income group, and no rebate.</li>
 <li><strong>Health care.</strong> The base counts care now paid by Medicare and Medicaid as if households keep buying it.</li>
@@ -242,7 +243,7 @@ tryit = head('Try it', 'Balance it yourself', 'Move the levers. Payoff year, deb
 {rng("tax", "Sales tax rate", 8, 35, 0.5, TAX)}
 {rng("rate", "Average interest on the debt", 1, 6, 0.1, f"{RATE * 100:g}")}
 <div class="field"><label for="level">Government beyond defense</label><select id="level">
-<option value="0.2">$200 billion (the plan)</option><option value="0.625">$625 billion: plus earned veterans’ and federal retirement</option><option value="0.9">$900 billion: a broader core</option></select></div>
+<option value="0.625">$625 billion: the plan, with earned veterans’ and federal retirement</option><option value="0.2">$200 billion: core government only</option><option value="0.9">$900 billion: a broader core</option></select></div>
 {rng("compliance", "Share of the tax actually paid", 65, 100, 1, 85)}
 {rng("assets", "Federal asset sales, $ trillions", 0, 4, 0.1, 2.1)}
 {rng("overrun", "Spending above the cap from Year 11, $ billions a year", 0, 1000, 50, 0)}

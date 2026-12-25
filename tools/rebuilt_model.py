@@ -30,6 +30,9 @@ GOV_HEALTH = 2200                             # Medicare + Medicaid, 2025 (CMS),
 
 START = old.START                             # $40.17T gross debt, Sep 30, 2026
 BUYOUT = 33.53
+# Everything beyond defense, $T: $0.20T of core government plus about $0.425T of veterans'
+# compensation and federal and military retirement already earned.
+PLAN_LEVEL = 0.625
 BOND_RATE = 0.025                             # bonds grow with inflation, never above the market rate
 # Buyout balance by five-year birth group, $T (data/ledger/model.py output).
 COHORTS = {1950: .889, 1955: 3.862, 1960: 5.691, 1965: 5.419, 1970: 4.603, 1975: 3.812,
@@ -37,8 +40,8 @@ COHORTS = {1950: .889, 1955: 3.862, 1960: 5.691, 1965: 5.419, 1970: 4.603, 1975:
 
 # The headline. To lead with another case, change HEADLINE and run tools/make_pages.py.
 CASES = {
-    'today': dict(tax=19, rate=0.034),
-    'low':   dict(tax=14, rate=0.01),
+    'today': dict(tax=20, rate=0.034),
+    'low':   dict(tax=15, rate=0.01),
     'ten':   dict(tax=10, rate=0.01),
 }
 HEADLINE = 'today'
@@ -59,13 +62,13 @@ def redemption_schedule():
 SCHEDULE = redemption_schedule()
 
 
-def run(tax=19, rate=0.034, level=0.20, bonds=True, compliance=COMPLIANCE, gov_health=True,
+def run(tax=20, rate=0.034, level=PLAN_LEVEL, bonds=True, compliance=COMPLIANCE, gov_health=True,
         assets=2.1, overrun=0.0, extra_growth=0.0, ceiling=None, reference=None,
         growth=old.LONG_RUN_GROWTH):
     """Debt by fiscal year until it is zero (or 2300).
 
     tax: sales tax %; rate: average interest on the debt; level: everything else in
-    government, $T ($0.20T in the plan, $0.625T with earned benefits); assets: asset
+    government, $T ($0.625T in the plan, $0.20T without earned benefits); assets: asset
     sales, $T over Years 1-4; overrun: extra spending a year from Year 11; ceiling:
     if set, the tax rises a point when debt is behind `reference` and falling further
     behind, up to this rate, and falls a point when $1T ahead.
